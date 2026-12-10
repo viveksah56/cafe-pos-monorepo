@@ -28,8 +28,8 @@ jobs:
       DATABASE_URL: postgresql://cafepos_ci:cafepos_ci_test@127.0.0.1:5432/postgres
       PUBLIC_ORIGIN: http://127.0.0.1:5173
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -49,7 +49,7 @@ jobs:
   ingress-config:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate merged Compose configuration and rendered HTTPS ingress
         env:
           CAFE_POS_INGRESS_HOST: cafe.example.test
@@ -73,8 +73,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -91,7 +91,7 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Select the Flutter revision matching the current Dart and lockfile
         run: |
           git clone --filter=blob:none https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"

@@ -31,8 +31,8 @@ jobs:
       DATABASE_URL: postgresql://cafepos_ci:cafepos_ci_test@127.0.0.1:5432/postgres
       E2E_CHROMIUM_ONLY: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '0' || '1' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -60,7 +60,7 @@ jobs:
         env:
           CONTRACT_REPORT_PATH: ${{ runner.temp }}/cafe-pos-contract-coverage.json
         run: node scripts/test-postgres.mjs test:contract test:web
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
           name: cafe-pos-verification

@@ -32,7 +32,7 @@ jobs:
       CAFE_POS_PUBLIC_ORIGIN: ${{ vars.CAFE_POS_PUBLIC_ORIGIN }}
       ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           distribution: microsoft
@@ -53,7 +53,7 @@ jobs:
           CAFE_POS_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           CAFE_POS_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: bash tool/android_release.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: cafe-pos-android-${{ inputs.target }}-${{ inputs.build_number }}
           path: ${{ runner.temp }}/mobile-android-artifacts
