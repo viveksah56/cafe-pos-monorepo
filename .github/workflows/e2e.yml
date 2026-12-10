@@ -29,7 +29,6 @@ jobs:
           --health-retries 20
     env:
       DATABASE_URL: postgresql://cafepos_ci:cafepos_ci_test@127.0.0.1:5432/postgres
-      CONTRACT_REPORT_PATH: ${{ runner.temp }}/cafe-pos-contract-coverage.json
       E2E_CHROMIUM_ONLY: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '0' || '1' }}
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +57,8 @@ jobs:
           fi
       - name: Run live API contracts and role-based browser workflows
         working-directory: backend
+        env:
+          CONTRACT_REPORT_PATH: ${{ runner.temp }}/cafe-pos-contract-coverage.json
         run: node scripts/test-postgres.mjs test:contract test:web
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
