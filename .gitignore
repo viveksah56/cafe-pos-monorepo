@@ -7,6 +7,10 @@ dist/
 !.env.*.example
 *.log
 .DS_Store
+.idea/
+/.claude/skills/
+/frontend/.agents/skills/frontend-design/
+/frontend/.agents/skills/shadcn/
 coverage/
 apps/server/src/generated/
 frontend/playwright/.auth/

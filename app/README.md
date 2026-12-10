@@ -1,23 +1,26 @@
-# Cafe Pos Mobile
+# Cafe POS Mobile
 
 The Flutter project has independent Android and iOS targets. Each staff role sees its own shortcuts and authorized outlets. The app uses bottom navigation on phones and a navigation rail on tablets, with light and warm dark themes. Staff can change passwords, sign out across devices, accept invitations, and redeem password reset tokens. Authorized role managers can create or edit a custom role and copy the grants from a preset.
 
-Start the [local backend](../backend/README.md), then run from `app/` with Flutter 3.50 or later.
+## Run locally
+
+Install Flutter 3.50 and Dart 3.14, start an Android emulator or iOS simulator, and start the Cafe POS API. Run `flutter doctor -v` to check the SDK and device setup. [Backend setup](../backend/README.md#setup) · [Mobile setup](../docs/mobile/setup.md)
+
+From the repository root, run the app in debug mode with the staging flavor.
 
 ```bash
-flutter pub get
+cd app
+flutter pub get --enforce-lockfile
 flutter run --flavor staging
 ```
 
 The Android emulator uses `http://10.0.2.2:3001` to reach the host. The iOS simulator uses `http://127.0.0.1:3001`. Override `CAFE_POS_API_ORIGIN` for another setup. `CAFE_POS_PUBLIC_ORIGIN` must match the Express `PUBLIC_ORIGIN` used for authenticated writes.
 
-```bash
-flutter run --flavor staging \
-  --dart-define=CAFE_POS_API_ORIGIN=http://127.0.0.1:3001 \
-  --dart-define=CAFE_POS_PUBLIC_ORIGIN=http://127.0.0.1:5173
-```
+Use `flutter devices` and add `-d <device-id>` if more than one device is available. With the seeded local database, sign in as `admin@gmail.com` using the configured `DEMO_PASSWORD`.
 
 Android permits cleartext requests to the emulator and loopback hosts in debug builds. Staging and production require explicit HTTPS API origins and store the session cookie in the device Keychain or Keystore. On cold start the app checks the stored cookie with the API before restoring staff access. Development sessions stay in memory. The API client uses the server-issued CSRF token on authenticated writes. See [mobile release environments](../docs/mobile/environments.md).
+
+## Features
 
 Open an outlet to see the tools available to your staff role.
 
@@ -33,6 +36,14 @@ Open an outlet to see the tools available to your staff role.
 | Finance | View outlet activity and sales reports, manage payment gateway profiles, reconcile deposits, and inspect or submit eligible CBMS documents. |
 | Platform and staff access | Review businesses and their status, manage role permissions, and inspect paginated audit events. |
 
-To collect an eSewa payment, open **Billing → Open bill → Pay eSewa**, enter the amount, and choose **Generate payment QR**. Show the QR to the customer and use **Verify status** before issuing the receipt. The merchant profile must be enabled and the web checkout URL must be reachable from the customer's phone. Guests scan the table menu QR to order in the browser. Khalti checkout, report exports, and physical printing use the web workflow.
+The app supports eSewa QR and Khalti checkout when the outlet has an enabled merchant profile. Confirm provider status before issuing a receipt. Guests scan the table menu QR to order in the browser. Mobile printing supports configured network printers. [Payments and billing](../docs/billing.md) · [Supported printers](../docs/mobile/supported-printers.md)
 
-The HTTP client and models live in `lib/core/`. Feature screens live in `lib/features/`. Run `flutter analyze` and `flutter test` for verification.
+## Verify and build
+
+```bash
+dart format --output=none --set-exit-if-changed lib test integration_test
+flutter analyze --no-pub
+flutter test --no-pub
+```
+
+The HTTP client and models live in `lib/core/`. Feature screens live in `lib/features/`. Signed builds require the matching flavor, HTTPS deployment origin, and platform signing configuration. [Mobile release checklist](../docs/mobile/release-checklist.md)

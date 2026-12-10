@@ -1,8 +1,17 @@
-# Cafe Pos Web
+# Cafe POS Web
 
 This independent Vite and React project uses TypeScript, shadcn Base UI components, Tailwind CSS 4, Axios, TanStack Query, TanStack Table and React Router. Use the Base UI registry preset in `components.json` when adding shadcn components.
 
-Start the local [backend](../backend/README.md), then run:
+## Features
+
+- Role-based workspaces for cashiers, servers, kitchen staff, stock clerks, finance, owners, and administrators.
+- Cash counter, dining floor, QR ordering, kitchen display, and scheduled fulfillment.
+- Bills, printable receipts, drawer reconciliation, settlements, and outlet reporting.
+- Catalog, inventory, purchasing, equipment, staff permissions, and audit activity.
+
+## Run locally
+
+Start the local backend, then run these commands from `frontend/`. [Backend setup](../backend/README.md#setup)
 
 ```bash
 npm ci
@@ -15,6 +24,6 @@ The signed-in app shares one responsive shadcn Base UI sidebar, top bar, page he
 
 Dashboard pages, outlet tools, billing, staff access and audit read from the Express API. Payment provider settings live under **Outlet details** for outlet administrators with settings permissions. Register, table, kitchen, scheduled fulfillment, purchasing, stock, and finance writes invalidate the relevant query caches. Browser and Flutter outlet navigation use immutable slugs.
 
-Run `npm run check` for type checks or `npm run build` for the web build. See the [local operating procedures](../docs/local-operations.md) and [OpenAPI contract](../docs/api/openapi.json).
+Run `npm run check` for type checks, `npm test` for unit tests, and `npm run build` for the production bundle. For database-backed browser tests, use the workflow documented in the browser testing guide. [Browser testing](../docs/testing/browser-testing.md) · [OpenAPI](../docs/api/openapi.json)
 
-The login page uses a local café photograph and a 150px Vanta NET header. The workspace uses the shadcn Base UI sidebar. SSO, Request Access, and Sign out use dialogs. Set `VITE_SSO_URL` and `VITE_ACCESS_REQUEST_URL` in `frontend/.env` when those services are available. The SSO endpoint must establish a Cafe Pos session before redirecting back to the app.
+Set `VITE_SSO_URL` and `VITE_ACCESS_REQUEST_URL` in `frontend/.env` when those services are available. The SSO endpoint must establish a Cafe POS session before redirecting back to the app.

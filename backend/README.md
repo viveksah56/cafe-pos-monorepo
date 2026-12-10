@@ -1,17 +1,25 @@
-# Cafe Pos Backend
+# Cafe POS Backend
 
-Express 5, TypeScript and Prisma 7 with the PostgreSQL driver adapter. The API defaults to loopback on port 3001.
+The Express API serves the Cafe POS web and mobile clients. It uses TypeScript, Prisma 7, and PostgreSQL 18. The development server listens on port 3001.
+
+## Features
+
+- Staff sessions, multifactor authentication, custom permissions, and outlet-scoped access.
+- Catalog, registers, orders, guest QR ordering, preparation tickets, and scheduled fulfillment.
+- Bills, tenders, receipts, refunds, payment verification, and settlement reporting.
+- Inventory, recipes, supplier purchasing, stock transfers, and operational reporting.
+- Business administration, device enrollment, subscription management, and audit events.
 
 ## Setup
 
-Use a local PostgreSQL login role and a dedicated development database. On a new machine, run these using your local PostgreSQL administrator.
+Use Node.js 24, a local PostgreSQL login role, and a dedicated development database. On a new machine, run these using your local PostgreSQL administrator.
 
 ```bash
 createuser --pwprompt cafepos
 createdb --owner=cafepos cafe_pos_db
 ```
 
-Create `backend/.env` with these settings. Replace `LOCAL_DB_PASSWORD` with the PostgreSQL role password you chose, URL-encoded if needed. The demo seed runs against local `cafe_pos_db` in development mode.
+From `backend/`, copy `.env.example` to `.env` and configure these local settings. Replace `LOCAL_DB_PASSWORD` with the PostgreSQL role password you chose, URL-encoded if needed. The demo seed runs against local `cafe_pos_db` in development mode.
 
 ```dotenv
 DATABASE_URL=postgresql://cafepos:LOCAL_DB_PASSWORD@127.0.0.1:5432/cafe_pos_db
@@ -24,9 +32,9 @@ DEMO_PASSWORD=password
 
 ```bash
 npm ci
-npm run database:generate
-npm run database:migrate
-npm run database:seed
+npm run db:generate
+npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
@@ -51,7 +59,7 @@ Staff accounts use the password `password` with the local demo settings above. T
 
 ## Implemented endpoints
 
-All routes are under `/api/v1`.
+The current API contract uses `/api/v2`. Paths in the table are relative to that prefix.
 
 | Method and path | Behavior |
 | --- | --- |
@@ -97,6 +105,6 @@ Use `npm run check` for type checks, `npm run build` for compiled assets, and `n
 
 ## Backend structure
 
-Import internal code with `@/`, which maps to `backend/src/`. For example, use `import { prisma } from "@/db/client"`. Use `@/prisma/generated/client` to import the generated Prisma client or its types. The development server, Prisma seed, and integration test scripts resolve these aliases through `tsx`. The build rewrites aliases to relative `.js` imports so `npm start` runs the compiled server with plain Node.
+Import internal code with `@/`, which maps to `backend/src/`. For example, `import { prisma } from "@/infrastructure/database/client"` uses the configured database client. Use `@/prisma/generated/client` to import the generated Prisma client or its types. The development server, Prisma seed, and integration test scripts resolve these aliases through `tsx`. The build rewrites aliases to relative `.js` imports so `npm start` runs the compiled server with plain Node.
 
 `prisma/schema.prisma` configures the client and PostgreSQL datasource. Each database model has its own file in `prisma/models/`. Prisma generates the client in `prisma/generated/` and reads SQL migration history from `prisma/migrations/`.
