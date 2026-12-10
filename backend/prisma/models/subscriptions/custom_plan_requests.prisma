@@ -1,0 +1,25 @@
+model custom_plan_requests {
+  slug               String              @id
+  business_slug      String
+  requested_by       String
+  contact_email      String?
+  requested_outlets  Int?
+  requested_staff    Int?
+  requested_features Json                @default("[]")
+  notes              String
+  status             String              @default("submitted")
+  quoted_plan_slug   String?
+  quoted_price_minor Int?
+  quoted_interval    String?
+  quote_expires_at   DateTime?           @db.Timestamptz(6)
+  admin_notes        String?
+  reviewed_by        String?
+  reviewed_at        DateTime?           @db.Timestamptz(6)
+  created_at         DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime            @updatedAt @db.Timestamptz(6)
+  business           businesses          @relation(fields: [business_slug], references: [slug], onDelete: Restrict)
+  quoted_plan        subscription_plans? @relation("quoted_plan", fields: [quoted_plan_slug], references: [slug], onDelete: Restrict)
+
+  @@index([business_slug, status])
+  @@index([status, created_at])
+}

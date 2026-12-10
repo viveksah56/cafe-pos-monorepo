@@ -1,0 +1,12 @@
+model staff_sessions {
+  token_hash      String    @id
+  user_slug       String
+  csrf_token      String
+  mfa_verified_at DateTime? @db.Timestamptz(6)
+  recent_auth_at  DateTime? @db.Timestamptz(6)
+  expires_at      DateTime  @db.Timestamptz(6)
+  users           users     @relation(fields: [user_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([expires_at])
+  @@index([user_slug])
+}

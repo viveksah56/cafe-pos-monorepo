@@ -1,0 +1,16 @@
+model subscription_plan_versions {
+  slug           String   @id
+  plan_slug      String
+  version        Int
+  effective_from DateTime @default(now()) @db.Timestamptz(6)
+  trial_days     Int
+  grace_days     Int
+  is_published   Boolean  @default(true)
+  notes          String?
+  plan           subscription_plans         @relation(fields: [plan_slug], references: [slug], onDelete: Restrict)
+  prices         subscription_plan_prices[]
+  features       subscription_plan_features[]
+  limits         subscription_plan_limits[]
+
+  @@unique([plan_slug, version])
+}

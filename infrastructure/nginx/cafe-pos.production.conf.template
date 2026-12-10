@@ -1,0 +1,114 @@
+log_format cafe_safe '$request_id $request_method $status $request_time';
+error_log /dev/stderr crit;
+map $time_iso8601 $cafe_utc_time {
+    default $time_iso8601;
+    "~^(?<cafe_iso_date>.+)\+00:00$" "${cafe_iso_date}Z";
+}
+map $http_origin $cafe_cors_origin {
+    default "";
+    "${CAFE_POS_WEB_ORIGIN}" $http_origin;
+}
+map $uri $cafe_sensitive_ip {
+    default "";
+    "~*^/api/v[12]/(?:auth/(?:login|register|password/(?:change|reset))|staff/invitations/accept|devices/credentials)" $binary_remote_addr;
+}
+map $uri $cafe_guest_ip {
+    default "";
+    ~*^/api/v[12]/guest/ $binary_remote_addr;
+}
+map $uri $cafe_payment_ip {
+    default "";
+    "~*^/api/v[12]/(?:payments/checkout|outlets/[^/]+/payments/reviews/[^/]+/verify|outlets/[^/]+/billing/tenders/[^/]+/(?:checkout|esewa-form|verify))" $binary_remote_addr;
+}
+limit_req_zone $binary_remote_addr zone=cafe_api:10m rate=30r/s;
+limit_req_zone $cafe_sensitive_ip zone=cafe_credentials:10m rate=30r/m;
+limit_req_zone $cafe_guest_ip zone=cafe_guest:10m rate=5r/s;
+limit_req_zone $cafe_payment_ip zone=cafe_payments:10m rate=3r/s;
+
+server {
+    listen 80 default_server;
+    server_name ${CAFE_POS_INGRESS_HOST};
+    server_tokens off;
+    access_log /var/log/nginx/access.log cafe_safe;
+    return 308 https://${CAFE_POS_INGRESS_HOST}$request_uri;
+}
+
+server {
+    listen 443 ssl default_server;
+    server_name ${CAFE_POS_INGRESS_HOST};
+    server_tokens off;
+    ssl_certificate /etc/cafe-tls/fullchain.pem;
+    ssl_certificate_key /etc/cafe-tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /var/log/nginx/access.log cafe_safe;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 128k;
+    client_header_timeout 10s;
+    client_body_timeout 20s;
+    root /usr/share/nginx/html;
+
+    if ($host != "${CAFE_POS_INGRESS_HOST}") { return 421; }
+
+    location /api/ {
+        limit_req zone=cafe_api burst=60 nodelay;
+        limit_req zone=cafe_credentials burst=12 nodelay;
+        limit_req zone=cafe_guest burst=25 nodelay;
+        limit_req zone=cafe_payments burst=20 nodelay;
+        limit_req_status 429;
+        error_page 429 = @rate_limited;
+        error_page 413 = @payload_too_large;
+        resolver 127.0.0.11 valid=10s ipv6=off;
+        set $cafe_api api:3001;
+        proxy_pass http://$cafe_api;
+        proxy_http_version 1.1;
+        proxy_set_header Host ${CAFE_POS_INGRESS_HOST};
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Real-IP "";
+        proxy_hide_header Strict-Transport-Security;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 25s;
+        proxy_send_timeout 25s;
+    }
+
+    location @rate_limited {
+        default_type application/json;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Retry-After "2" always;
+        add_header X-Request-Id "req-$request_id" always;
+        add_header X-Request-Ref "req-$request_id" always;
+        add_header Cache-Control "no-store" always;
+        add_header Access-Control-Allow-Origin $cafe_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Expose-Headers "Retry-After, X-Request-Id, X-Request-Ref" always;
+        add_header Vary "Origin" always;
+        return 429 '{"data":null,"status":{"success":false,"code":"RATE_LIMIT_EXCEEDED","message":"Too many requests. Try again later."},"meta":{"timestamp":"$cafe_utc_time","requestId":"req-$request_id"}}';
+    }
+
+    location @payload_too_large {
+        default_type application/json;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Request-Id "req-$request_id" always;
+        add_header X-Request-Ref "req-$request_id" always;
+        add_header Cache-Control "no-store" always;
+        add_header Access-Control-Allow-Origin $cafe_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Vary "Origin" always;
+        return 413 '{"data":null,"status":{"success":false,"code":"PAYLOAD_TOO_LARGE","message":"Request body too large."},"meta":{"timestamp":"$cafe_utc_time","requestId":"req-$request_id"}}';
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Cache-Control "no-cache";
+    }
+}

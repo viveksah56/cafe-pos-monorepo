@@ -1,0 +1,16 @@
+model drawer_movements {
+  slug           String         @id
+  drawer_slug    String
+  actor_slug     String
+  invoice_slug   String?        @unique
+  amount_paisa   Int
+  reason         String
+  created_at     DateTime       @default(now()) @db.Timestamptz(6)
+  resource_kind  String         @default("cash-movement")
+  drawers        drawers        @relation(fields: [drawer_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users          users          @relation(fields: [actor_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  invoices       invoices?      @relation(fields: [invoice_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "drawer_movements_registry_fkey")
+
+  @@index([drawer_slug, created_at], map: "drawer_movements_drawer_time")
+}

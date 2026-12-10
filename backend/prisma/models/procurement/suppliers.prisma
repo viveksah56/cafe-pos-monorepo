@@ -1,0 +1,12 @@
+model suppliers {
+  slug            String         @id
+  outlet_slug     String
+  name            String
+  contact         String?
+  resource_kind   String         @default("supplier")
+  outlets         outlets        @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs  resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "suppliers_registry_fkey")
+  purchase_orders purchase_orders[]
+
+  @@index([outlet_slug], map: "suppliers_outlet")
+}

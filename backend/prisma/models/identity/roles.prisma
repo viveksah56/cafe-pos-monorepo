@@ -1,0 +1,14 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model roles {
+  slug           String         @id
+  label          String
+  business_slug  String?
+  permissions    String[]       @default([])
+  resource_kind  String         @default("role")
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "roles_registry_fkey")
+  businesses     businesses?    @relation(fields: [business_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  staff_invitations staff_invitations[]
+  users          users[]
+
+  @@unique([business_slug, label])
+}

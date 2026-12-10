@@ -1,0 +1,13 @@
+model customers {
+  slug             String   @id
+  business_slug    String
+  name             String
+  phone            String?
+  email            String?
+  marketing_opt_in Boolean  @default(false)
+  active           Boolean  @default(true)
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([business_slug, created_at(sort: Desc)])
+  @@index([business_slug, phone])
+}

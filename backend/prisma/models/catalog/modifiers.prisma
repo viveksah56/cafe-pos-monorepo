@@ -1,0 +1,10 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model modifiers {
+  slug           String         @id
+  product_slug   String
+  name           String
+  price_paisa    Int
+  resource_kind  String         @default("option")
+  products       products       @relation(fields: [product_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "modifiers_registry_fkey")
+}

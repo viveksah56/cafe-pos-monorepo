@@ -1,0 +1,29 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model orders {
+  slug                String         @id
+  outlet_slug         String
+  table_slug          String?
+  created_by          String?
+  number              String
+  channel             String
+  status              String
+  business_date       DateTime       @db.Date
+  total_paisa         Int
+  created_at          DateTime       @default(now()) @db.Timestamptz(6)
+  cancellation_reason String?
+  tracking_token_hash String?        @unique
+  resource_kind       String         @default("order")
+  invoices            invoices[]
+  bills               bills[]
+  order_lines         order_lines[]
+  users               users?         @relation(fields: [created_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  outlets             outlets        @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs      resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "orders_registry_fkey")
+  dining_tables       dining_tables? @relation(fields: [table_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  guest_orders        guest_orders?
+  scheduled_orders scheduled_orders?
+  tickets             tickets[]
+
+  @@unique([outlet_slug, business_date, number])
+  @@index([outlet_slug, created_at(sort: Desc)], map: "orders_by_outlet")
+}

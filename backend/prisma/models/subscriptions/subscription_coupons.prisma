@@ -1,0 +1,16 @@
+model subscription_coupons {
+  slug             String    @id
+  code             String    @unique
+  discount_type    String
+  discount_value   Int
+  active           Boolean   @default(true)
+  max_redemptions  Int?
+  redemption_count Int       @default(0)
+  valid_from       DateTime  @default(now()) @db.Timestamptz(6)
+  expires_at       DateTime? @db.Timestamptz(6)
+  created_by       String
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime  @updatedAt @db.Timestamptz(6)
+
+  @@index([active, expires_at])
+}

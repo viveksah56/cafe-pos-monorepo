@@ -1,0 +1,30 @@
+model billing_refunds {
+  slug          String           @id
+  invoice_slug  String
+  tender_slug   String?
+  outlet_slug   String
+  settlement_slug String?
+  billing_settlements billing_settlements? @relation(fields: [settlement_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  drawer_slug   String?
+  actor_slug    String
+  method        String
+  amount_paisa  Int
+  reason        String
+  reference     String?
+  business_date DateTime         @db.Date
+  created_at    DateTime         @default(now()) @db.Timestamptz(6)
+  resource_kind String           @default("refund")
+  fiscal_documents fiscal_documents?
+  invoices      invoices         @relation(fields: [invoice_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  billing_tenders billing_tenders? @relation(fields: [tender_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  outlets       outlets          @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  drawers       drawers?         @relation(fields: [drawer_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users         users            @relation(fields: [actor_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs  @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "billing_refunds_registry_fkey")
+
+  @@unique([outlet_slug, method, reference])
+  @@index([settlement_slug], map: "billing_refunds_settlement")
+  @@index([drawer_slug], map: "billing_refunds_drawer")
+  @@index([invoice_slug], map: "billing_refunds_invoice")
+  @@index([outlet_slug, business_date], map: "billing_refunds_outlet_date")
+}

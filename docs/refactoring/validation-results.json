@@ -1,0 +1,46 @@
+{
+  "backend": {
+    "prismaValidate": "passed",
+    "prismaGenerate": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTestsPassed": 7,
+    "postgresIntegrationSuitesPassed": [
+      "auth",
+      "tenant",
+      "counter",
+      "audit"
+    ],
+    "localDatabaseMigrations": 16,
+    "schemaDrift": false,
+    "runtimeImportCycles": 0
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "build": "passed",
+    "testsPassed": 3,
+    "runtimeImportCycles": 0
+  },
+  "mobile": {
+    "lockedDependencies": "passed",
+    "format": "passed",
+    "analyze": "passed",
+    "testsPassed": 12,
+    "bundle": "passed",
+    "androidBuild": "blocked: Android SDK unavailable",
+    "iosBuild": "blocked: full Xcode unavailable"
+  },
+  "deployment": {
+    "composeYaml": "parsed",
+    "ciYaml": "parsed",
+    "dockerRuntime": "blocked: Docker CLI unavailable",
+    "githubActions": "not run locally"
+  },
+  "openapiMountedOperations": 121,
+  "unverified": [
+    "Live IRD CBMS",
+    "Live provider credentials",
+    "Physical receipt printing",
+    "Platform sharing"
+  ]
+}

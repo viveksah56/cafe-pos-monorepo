@@ -1,0 +1,10 @@
+.git
+.agents
+**/.env*
+**/node_modules
+**/dist
+**/generated
+**/.idea
+app
+backend
+docs

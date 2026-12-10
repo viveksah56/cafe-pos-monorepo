@@ -1,0 +1,41 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model resource_slugs {
+  slug            String           @id
+  kind            String
+  allocated_at    DateTime         @default(now()) @db.Timestamptz(6)
+  archived_at     DateTime?        @db.Timestamptz(6)
+  guest_orders    guest_orders[]
+  reservations    reservations[]
+  drawer_movements drawer_movements[]
+  suppliers       suppliers[]
+  purchase_orders purchase_orders[]
+  stock_transfers stock_transfers[]
+  held_orders     held_orders[]
+  billing_settlements billing_settlements[]
+  billing_tenders billing_tenders[]
+  billing_refunds billing_refunds[]
+  bills bills[]
+  fiscal_documents fiscal_documents[]
+  scheduled_orders scheduled_orders[]
+  businesses      businesses[]
+  dining_tables   dining_tables[]
+  drawers         drawers[]
+  invoices        invoices[]
+  modifiers       modifiers[]
+  order_lines     order_lines[]
+  orders          orders[]
+  outlets         outlets[]
+  products        products[]
+  registers       registers[]
+  roles           roles[]
+  staff_invitations staff_invitations[]
+  devices         devices[]
+  stations        stations[]
+  stock_items     stock_items[]
+  stock_movements stock_movements[]
+  tickets         tickets[]
+  users           users[]
+  variants        variants[]
+
+  @@unique([slug, kind])
+}

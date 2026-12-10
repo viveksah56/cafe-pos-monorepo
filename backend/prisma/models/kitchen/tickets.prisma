@@ -1,0 +1,17 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model tickets {
+  slug            String            @id
+  order_slug      String
+  station_slug    String
+  state           String            @default("queued")
+  version         Int               @default(1)
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  resource_kind   String            @default("ticket")
+  stock_movements stock_movements[]
+  orders          orders            @relation(fields: [order_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs  resource_slugs    @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "tickets_registry_fkey")
+  stations        stations          @relation(fields: [station_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([order_slug, station_slug])
+  @@index([station_slug, state, created_at], map: "ticket_station_queue")
+}

@@ -1,0 +1,19 @@
+{
+  "terminology": {
+    "business": "व्यवसाय",
+    "payment": "भुक्तानी",
+    "startPayment": "भुक्तानी सुरु गर्नुहोस्",
+    "sendToKitchen": "भान्सामा पठाउनुहोस्",
+    "orderType": "अर्डर प्रकार",
+    "amountDue": "तिर्न बाँकी रकम",
+    "checkPayments": "भुक्तानी जाँच",
+    "purchasing": "खरिद",
+    "adjustStock": "स्टक समायोजन",
+    "includedFeatures": "समावेश सुविधाहरू",
+    "usageLimit": "प्रयोग सीमा",
+    "paymentSettings": "भुक्तानी सेटिङ",
+    "signIn": "साइन इन",
+    "twoStepVerification": "दुई-चरण प्रमाणीकरण",
+    "paymentNeedsChecking": "भुक्तानी जाँच आवश्यक छ"
+  }
+}

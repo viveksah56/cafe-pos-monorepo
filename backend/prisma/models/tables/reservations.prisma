@@ -1,0 +1,14 @@
+model reservations {
+  slug          String         @id
+  table_slug    String
+  guest_name    String
+  party_size    Int            @db.SmallInt
+  starts_at     DateTime       @db.Timestamptz(6)
+  ends_at       DateTime       @db.Timestamptz(6)
+  status        String         @default("booked")
+  resource_kind String         @default("reservation")
+  dining_tables dining_tables  @relation(fields: [table_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "reservations_registry_fkey")
+
+  @@index([table_slug, starts_at], map: "reservations_table_time")
+}

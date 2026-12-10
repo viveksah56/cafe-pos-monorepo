@@ -1,0 +1,9 @@
+model bill_items {
+  bill_slug   String
+  line_slug   String
+  quantity    Int
+  bills       bills       @relation(fields: [bill_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  order_lines order_lines @relation(fields: [line_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([bill_slug, line_slug])
+}

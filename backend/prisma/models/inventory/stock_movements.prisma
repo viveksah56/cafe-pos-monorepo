@@ -1,0 +1,15 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model stock_movements {
+  slug           String         @id
+  stock_slug     String
+  ticket_slug    String?
+  actor_slug     String
+  change         Int
+  reason         String
+  created_at     DateTime       @default(now()) @db.Timestamptz(6)
+  resource_kind  String         @default("movement")
+  users          users          @relation(fields: [actor_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "stock_movements_registry_fkey")
+  stock_items    stock_items    @relation(fields: [stock_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  tickets        tickets?       @relation(fields: [ticket_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+}

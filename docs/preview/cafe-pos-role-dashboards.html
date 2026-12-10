@@ -1,0 +1,317 @@
+<section id="cafe-pos-role-dashboards" aria-label="Cafe Pos dashboard layouts">
+  <div class="cafe-toolbar">
+    <div class="cafe-brand"><span class="cafe-brand-mark" aria-hidden="true"><i data-lucide="coffee"></i></span><span>Cafe Pos</span></div>
+    <div class="cafe-selectors">
+      <label>View as<select data-role></select></label>
+      <label data-outlet-label>Outlet<select data-outlet></select></label>
+    </div>
+    <span class="cafe-demo">Demo data</span>
+  </div>
+  <div class="cafe-shell">
+    <aside class="cafe-sidebar" aria-label="Role workspace"></aside>
+    <main class="cafe-main" aria-live="polite"></main>
+  </div>
+</section>
+<style>
+#cafe-pos-role-dashboards {
+  color-scheme: light dark;
+  --cafe-surface: light-dark(#f8f6f1,#1b1916);
+  --cafe-paper: light-dark(#fffefa,#24211d);
+  --cafe-ink: light-dark(#211e19,#f4ede4);
+  --cafe-muted: light-dark(#5c554b,#c5baac);
+  --cafe-border: light-dark(#ded7ce,#474139);
+  --cafe-accent: light-dark(#8b3b16,#ffc198);
+  --cafe-on-accent: light-dark(#fff,#361704);
+  --cafe-active: light-dark(#f3e6d9,#3a2a22);
+  --cafe-good: light-dark(#285c3c,#a4dfb4);
+  --cafe-warn: light-dark(#854d0e,#ffcd87);
+  --cafe-alert: light-dark(#991b1b,#ffc1ba);
+  font: 400 14px/1.45 Inter, system-ui, sans-serif;
+  color: var(--cafe-ink);
+}
+#cafe-pos-role-dashboards * { box-sizing: border-box; }
+#cafe-pos-role-dashboards [hidden] { display: none; }
+#cafe-pos-role-dashboards :is(h1,h2,h3,p) { margin: 0; }
+#cafe-pos-role-dashboards .cafe-toolbar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 16px;
+  background: var(--cafe-paper); border: 1px solid var(--cafe-border); border-radius: 14px 14px 0 0;
+}
+#cafe-pos-role-dashboards .cafe-brand { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; }
+#cafe-pos-role-dashboards .cafe-brand-mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: var(--cafe-accent); color: var(--cafe-on-accent);
+}
+#cafe-pos-role-dashboards .cafe-selectors { display: flex; flex: 1 1 345px; gap: 12px; flex-wrap: wrap; }
+#cafe-pos-role-dashboards label { display: grid; gap: 3px; color: var(--cafe-muted); font-size: 12px; }
+#cafe-pos-role-dashboards select {
+  min-height: 37px; max-width: 100%; border: 1px solid var(--cafe-border); border-radius: 7px;
+  padding: 5px 9px; background: var(--cafe-paper); color: var(--cafe-ink); font: inherit; font-size: 14px;
+}
+#cafe-pos-role-dashboards .cafe-demo { margin-inline-start: auto; color: var(--cafe-muted); font-size: 12px; white-space: nowrap; }
+#cafe-pos-role-dashboards .cafe-shell {
+  display: grid; grid-template-columns: minmax(150px,24%) minmax(0,1fr); overflow: hidden;
+  border: 1px solid var(--cafe-border); border-top: 0; border-radius: 0 0 14px 14px;
+  background: var(--cafe-surface);
+}
+#cafe-pos-role-dashboards .cafe-sidebar { border-inline-end: 1px solid var(--cafe-border); padding: 19px 12px; background: var(--cafe-paper); }
+#cafe-pos-role-dashboards .cafe-sidebar h2 { font-size: 14px; padding: 0 7px 9px; }
+#cafe-pos-role-dashboards .cafe-sidebar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#cafe-pos-role-dashboards .cafe-sidebar li { display: flex; align-items: center; gap: 8px; padding: 8px 7px; border-radius: 7px; color: var(--cafe-muted); }
+#cafe-pos-role-dashboards .cafe-sidebar li[aria-current] { background: var(--cafe-active); color: var(--cafe-accent); font-weight: 650; }
+#cafe-pos-role-dashboards svg { flex-shrink: 0; }
+#cafe-pos-role-dashboards .cafe-main { padding: clamp(12px,3vw,26px); min-width: 0; }
+#cafe-pos-role-dashboards .cafe-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; flex-wrap: wrap; margin-bottom: 17px; }
+#cafe-pos-role-dashboards .cafe-top h1 { font-size: clamp(20px,3vw,28px); line-height: 1.15; letter-spacing: -.03em; }
+#cafe-pos-role-dashboards .cafe-caption { font-size: 12px; color: var(--cafe-muted); margin-top: 3px; }
+#cafe-pos-role-dashboards .cafe-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: 14px; }
+#cafe-pos-role-dashboards .cafe-kpi, #cafe-pos-role-dashboards .cafe-panel, #cafe-pos-role-dashboards .cafe-product {
+  min-width: 0; background: var(--cafe-paper); border: 1px solid var(--cafe-border); border-radius: 10px;
+}
+#cafe-pos-role-dashboards .cafe-kpi { padding: 10px 12px; }
+#cafe-pos-role-dashboards .cafe-kpi b { display: block; margin-top: 3px; font-size: clamp(15px,2.4vw,23px); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#cafe-pos-role-dashboards .cafe-panel { padding: 12px; }
+#cafe-pos-role-dashboards .cafe-panel h2 { font-size: 15px; margin-bottom: 6px; }
+#cafe-pos-role-dashboards .cafe-columns { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 10px; align-items: start; }
+#cafe-pos-role-dashboards .cafe-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#cafe-pos-role-dashboards .cafe-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 0; border-bottom: 1px solid var(--cafe-border);
+}
+#cafe-pos-role-dashboards .cafe-row:last-child { border-bottom: 0; }
+#cafe-pos-role-dashboards .cafe-row span, #cafe-pos-role-dashboards .cafe-context { overflow-wrap: anywhere; }
+#cafe-pos-role-dashboards .cafe-status { font-size: 12px; color: var(--cafe-muted); }
+#cafe-pos-role-dashboards [data-tone="good"] { color: var(--cafe-good); }
+#cafe-pos-role-dashboards [data-tone="warn"] { color: var(--cafe-warn); }
+#cafe-pos-role-dashboards [data-tone="alert"] { color: var(--cafe-alert); }
+#cafe-pos-role-dashboards button {
+  min-height: 35px; padding: 6px 9px; color: var(--cafe-ink); font: inherit; text-align: left;
+  background: var(--cafe-paper); border: 1px solid var(--cafe-border); border-radius: 7px; cursor: pointer;
+}
+#cafe-pos-role-dashboards button:not(:disabled):hover { border-color: var(--cafe-accent); }
+#cafe-pos-role-dashboards button.cafe-primary { background: var(--cafe-accent); color: var(--cafe-on-accent); border-color: transparent; font-weight: 600; }
+#cafe-pos-role-dashboards button.cafe-secondary { background: var(--cafe-active); }
+#cafe-pos-role-dashboards button:disabled { cursor: default; opacity: .64; }
+#cafe-pos-role-dashboards button.cafe-product { min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+#cafe-pos-role-dashboards .cafe-row :last-child { flex-shrink: 0; max-width: 100%; }
+#cafe-pos-role-dashboards .cafe-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 9px; }
+#cafe-pos-role-dashboards .cafe-note { margin-top: 10px; background: var(--cafe-active); color: var(--cafe-ink); padding: 8px 10px; border-radius: 7px; }
+#cafe-pos-role-dashboards .cafe-context { padding: 9px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 7px; border-radius: 8px; background: var(--cafe-active); }
+#cafe-pos-role-dashboards :is(button,select):focus-visible { outline: 2px solid var(--cafe-accent); outline-offset: 2px; }
+@media (max-width: 680px) {
+  #cafe-pos-role-dashboards .cafe-shell { grid-template-columns: minmax(0,1fr); }
+  #cafe-pos-role-dashboards .cafe-sidebar { border-inline-end: 0; border-bottom: 1px solid var(--cafe-border); padding: 6px 9px; }
+  #cafe-pos-role-dashboards .cafe-sidebar h2 { display: none; }
+  #cafe-pos-role-dashboards .cafe-sidebar ul { display: flex; flex-wrap: wrap; }
+  #cafe-pos-role-dashboards .cafe-sidebar li { padding: 5px 6px; font-size: 12px; }
+}
+@media (max-width: 450px) {
+  #cafe-pos-role-dashboards .cafe-columns { grid-template-columns: minmax(0,1fr); }
+  #cafe-pos-role-dashboards .cafe-toolbar { gap: 7px; }
+  #cafe-pos-role-dashboards .cafe-selectors { order: 3; flex-basis: 100%; }
+  #cafe-pos-role-dashboards .cafe-selectors label { flex: 1 1 115px; min-width: 0; }
+  #cafe-pos-role-dashboards .cafe-kpis { gap: 5px; }
+  #cafe-pos-role-dashboards .cafe-kpi { padding: 6px; }
+}
+@media (pointer: coarse) {
+  #cafe-pos-role-dashboards :is(button,select) { min-height: 44px; }
+  #cafe-pos-role-dashboards select { font-size: 16px; }
+}
+@media (max-width: 365px) {
+  #cafe-pos-role-dashboards .cafe-selectors label { flex-basis: 100%; }
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById("cafe-pos-role-dashboards");
+  const roleSelect = root.querySelector("[data-role]");
+  const outletSelect = root.querySelector("[data-outlet]");
+  const outletLabel = root.querySelector("[data-outlet-label]");
+  const sidebar = root.querySelector(".cafe-sidebar");
+  const main = root.querySelector(".cafe-main");
+  const outlets = {
+    all: {name:"All outlets"},
+    thamel: {name:"Thamel", sales:24840, collected:23700, orders:41, queued:7, pending:2, ready:3, occupied:6, due:750, variance:-30},
+    patan: {name:"Patan", sales:17620, collected:16380, orders:29, queued:4, pending:1, ready:2, occupied:4, due:450, variance:0}
+  };
+  const roles = {
+    owner: {name:"Owner or Super Admin", title:"Business overview", outlets:["all","thamel","patan"], nav:[["layout-dashboard","Overview"],["store","Outlets"],["chart-no-axes-column","Reports"],["users","Access"],["settings","Settings"]]},
+    admin: {name:"Outlet Admin", title:"Outlet setup", outlets:["thamel","patan"], nav:[["store","Outlet setup"],["book-open","Menu"],["printer","Printers"],["users","Staff"],["settings","Services"]]},
+    manager: {name:"Shift Manager", title:"Shift review", outlets:["thamel"], nav:[["layout-dashboard","Shift review"],["clipboard-list","Orders"],["shield-check","Approvals"],["wallet","Drawer"]]},
+    cashier: {name:"Billing or Cashier", title:"Counter POS", outlets:["thamel","patan"], nav:[["shopping-basket","Counter POS"],["clipboard-list","Orders"],["receipt","Receipts"],["wallet","Register"]]},
+    server: {name:"Server", title:"Table floor", outlets:["thamel"], nav:[["layout-grid","Table floor"],["calendar","Reservations"],["clipboard-list","Open orders"]]},
+    kitchen: {name:"Kitchen or Barista", title:"Espresso Bar", outlets:["thamel"], nav:[["coffee","Espresso Bar"],["clipboard-list","Ticket history"]]},
+    expo: {name:"Expeditor", title:"Order handoff", outlets:["thamel"], nav:[["package-check","Order handoff"],["clipboard-list","Open orders"]]},
+    stock: {name:"Stock Clerk", title:"Stock and receiving", outlets:["thamel","patan"], nav:[["boxes","Stock and receiving"],["truck","Purchasing"],["list-checks","Counts"],["arrow-right-left","Transfers"]]},
+    finance: {name:"Finance", title:"Collections and settlement", outlets:["all","thamel","patan"], nav:[["landmark","Finance"],["receipt","Sales"],["wallet","Daybook"],["arrow-right-left","Settlements"],["file-down","Exports"]]},
+    guest: {name:"Guest or Customer", title:"Café menu", outlets:["thamel","patan"], nav:[["book-open","Menu"],["shopping-basket","Basket"],["package-check","Track order"],["user","Account"]]},
+    device: {name:"Device or Integration", title:"Equipment status", outlets:["thamel"], nav:[["printer","Equipment status"],["radio","Connection"]]}
+  };
+  const menu = [
+    {name:"Oat latte", price:320, detail:"Large · oat milk"},
+    {name:"Flat white", price:280, detail:"Double shot"},
+    {name:"Toasted sandwich", price:280, detail:"Hot Kitchen"},
+    {name:"Butter croissant", price:190, detail:"Bakery"}
+  ];
+  const state = {role:"owner", outlet:"all", cart:[], ready:new Set(), table:"", notice:""};
+  const money = value => "NPR " + new Intl.NumberFormat("en").format(value);
+  const title = value => String(value);
+  const icon = name => '<i data-lucide="' + name + '" aria-hidden="true"></i>';
+  const status = (text,tone = "") => '<span class="cafe-status" data-tone="' + tone + '">' + title(text) + '</span>';
+  const row = (left,right) => '<div class="cafe-row"><span>' + left + '</span><span>' + right + '</span></div>';
+  const kpis = values => '<div class="cafe-kpis">' + values.map(([label,value]) => '<div class="cafe-kpi"><span class="cafe-caption">' + label + '</span><b>' + value + '</b></div>').join("") + '</div>';
+  const panel = (heading,body) => '<section class="cafe-panel"><h2>' + heading + '</h2>' + body + '</section>';
+  const columns = (left,right) => '<div class="cafe-columns">' + left + right + '</div>';
+  const actions = (...buttons) => '<div class="cafe-actions">' + buttons.join("") + '</div>';
+  const button = (label,action,look = "secondary",disabled = false) => '<button type="button" class="cafe-' + look + '" data-action="' + action + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>';
+  const outletBody = key => outlets[key];
+  const sum = name => outlets.thamel[name] + outlets.patan[name];
+  const branchRows = metric => ["thamel","patan"].map(key => row(outlets[key].name,money(outlets[key][metric]))).join("");
+  function scope(next) {
+    if (!Object.hasOwn(roles,next.role)) return;
+    state.role = next.role;
+    state.outlet = roles[next.role].outlets.includes(next.outlet) ? next.outlet : roles[next.role].outlets[0];
+  }
+  function restore(saved) {
+    if (saved?.modelContent) scope(saved.modelContent);
+  }
+  function remember() {
+    if (typeof window.openai?.setWidgetState === "function") {
+      window.openai.setWidgetState({modelContent:{role:state.role,outlet:state.outlet}}).catch(() => {});
+    }
+  }
+  function sales(v, owner) {
+    const net = v.sales ?? sum("sales"), collected = v.collected ?? sum("collected");
+    if (owner) {
+      const branch = state.outlet === "all";
+      const headline = panel(branch ? "Net sales by outlet" : "Outlet activity", branch ? branchRows("sales") :
+        row("Counter and dine-in",status(v.orders + " orders")) + row("Drawer variance",status(money(v.variance),v.variance ? "warn" : "good")));
+      const exceptions = panel("Needs attention",row("QR payments",status(v.pending ?? sum("pending"),"warn")) + row("Drawer review",status(state.outlet === "patan" ? "None" : "Thamel · −NPR 30","warn")));
+      return kpis([["Net sales",money(net)],["Collected",money(collected)],["Orders",v.orders ?? sum("orders")]]) + columns(headline,exceptions);
+    }
+    const register = state.outlet === "all" ? branchRows("collected") : row("Cash recorded",money(state.outlet === "thamel" ? 9400 : 6100)) + row("Digital recorded",money(state.outlet === "thamel" ? 14300 : 10280));
+    return kpis([["Net sales",money(net)],["Collections",money(collected)],["Pending review",v.pending ?? sum("pending")]]) +
+      columns(panel("Collections by " + (state.outlet === "all" ? "outlet" : "tender"),register),panel("Settlement review",row("QR payout",status("Matched","good")) + row("Provider fee",money(10)) + row("Drawer variance",money(v.variance ?? sum("variance")))));
+  }
+  function counter(guest) {
+    const catalog = '<div class="cafe-grid">' + menu.map((item,index) => button('<b>' + item.name + '</b>' + status(money(item.price) + " · " + item.detail),"add-" + index,"product")).join("") + '</div>';
+    const total = state.cart.reduce((amount,index) => amount + menu[index].price,0);
+    const cart = state.cart.length ? [...new Set(state.cart)].map(index => row(menu[index].name + " × " + state.cart.filter(x => x === index).length,money(menu[index].price * state.cart.filter(x => x === index).length))).join("") : '<p class="cafe-caption">Your basket is empty</p>';
+    const basket = panel(guest ? "Basket" : "Current order",cart + row("<b>Total</b>","<b>" + money(total) + "</b>") +
+      actions(button(guest ? "Review order" : "Checkout","review","primary",!state.cart.length),button("Clear","clear","secondary",!state.cart.length)));
+    return (guest ? "" : '<div class="cafe-context"><span>Counter A</span>' + status("Drawer open","good") + '</div>') +
+      columns(panel(guest ? "Coffee and food" : "Product shortcuts",catalog),basket);
+  }
+  function floor(v) {
+    const tiles = [["T1","Ready to seat"],["T2","Occupied"],["T4","Occupied"],["T6","Reserved"]];
+    const tableButtons = '<div class="cafe-grid">' + tiles.map(([name,statusText]) => button("<b>" + name + "</b>" + status(statusText,name === "T1" ? "good" : ""),"table-" + name,"product")).join("") + '</div>';
+    const selected = tiles.find(([key]) => key === state.table);
+    return kpis([["Occupied",v.occupied],["Ready to serve",v.ready],["Reservations",2]]) +
+      columns(panel("Dining room",tableButtons),panel(selected ? selected[0] + " service" : "Next service",selected ?
+        row("Status",status(selected[1])) + row("Open balance",selected[0] === "T4" ? money(v.due) : "—") :
+        row("T4 · Oat latte",status("Ready","good")) + row("T6 · 4 guests",status("18:30"))));
+  }
+  function kitchen(v) {
+    const tickets = [["A042","Oat latte","Large · extra shot"],["T4","Flat white","Regular milk"]];
+    return kpis([["Open queue",Math.max(0,v.queued-state.ready.size)],["Ready",v.ready+state.ready.size],["Station","Bar"]]) +
+      columns(...tickets.map(([key,item,modifier]) => panel(key,row(item,status(state.ready.has(key) ? "Ready" : "Preparing",state.ready.has(key) ? "good" : "warn")) +
+        '<p class="cafe-caption">' + modifier + '</p>' + actions(button(state.ready.has(key) ? "Undo ready" : "Mark ready","ready-" + key,"primary")))));
+  }
+  function content() {
+    const v = outletBody(state.outlet);
+    switch (state.role) {
+      case "owner": return sales(v,true);
+      case "finance": return sales(v,false);
+      case "cashier": return counter(false);
+      case "guest": return counter(true);
+      case "server": return floor(v);
+      case "kitchen": return kitchen(v);
+      case "admin":
+        return kpis([["Live channels",state.outlet === "patan" ? 2 : 3],["Printers online",state.outlet === "patan" ? "2 / 2" : "2 / 3"],["Pending invites",1]]) +
+          columns(panel("Service setup",row("Counter menu",status("Published","good")) + row("Table QR",status("Available","good")) + row("Delivery",status(state.outlet === "patan" ? "Disabled" : "Open"))),
+            panel("Devices",row("Counter receipt",status("Online","good")) + row("Espresso printer",status(state.outlet === "patan" ? "Online" : "Needs review",state.outlet === "patan" ? "good" : "warn"))));
+      case "manager":
+        return kpis([["Open orders",v.queued],["Payment review",v.pending],["Drawer variance",money(v.variance)]]) +
+          columns(panel("Review queue",row("Order A045 · QR",status("Pending","warn")) + row("Order A048 · void",status("Approval requested","warn"))),
+            panel("Shift handover",row("Counter A",status("Drawer open","good")) + row("Unresolved notes",status("2 to review","warn"))));
+      case "expo":
+        return kpis([["Ready for handoff",v.ready],["Waiting for prep",v.queued],["Handoffs",state.ready.has("A042") ? 28 : 27]]) +
+          columns(panel("Takeaway A042",row("Espresso Bar",status("Ready","good")) + row("Hot Kitchen",status("Ready","good")) +
+            actions(button(state.ready.has("A042") ? "Handed over" : "Mark handed over","handoff","primary",state.ready.has("A042")))),
+            panel("Dine-in T4",row("Espresso Bar",status("Ready","good")) + row("Hot Kitchen",status("Preparing","warn"))));
+      case "stock":
+        return kpis([["Low stock",state.outlet === "patan" ? 2 : 4],["Open purchase orders",2],["Transfers in transit",1]]) +
+          columns(panel("Low stock",row("Oat milk",status(state.outlet === "patan" ? "3 L left" : "2 L left","warn")) + row("Takeaway cups",status("18 left","warn"))),
+            panel("Receiving",row("Dairy delivery",status("20 / 24 cartons","warn")) + row("Bakery transfer",status("In transit"))));
+      case "device":
+        return kpis([["Connected","Yes"],["Jobs waiting",2],["Review",1]]) +
+          columns(panel("Enrolled workstation",row("Device","Counter print bridge") + row("Connection",status("Online","good")) + row("Assignment","Thamel · Counter A")),
+            panel("Print queue",row("Invoice copy",status("Queued")) + row("Bar ticket A043",status("Needs review","warn"))));
+    }
+    return "";
+  }
+  function render() {
+    const role = roles[state.role];
+    if (!roles[roleSelect.value]) roleSelect.value = state.role;
+    roleSelect.value = state.role;
+    outletSelect.replaceChildren(...role.outlets.map(key => new Option(outlets[key].name,key)));
+    outletSelect.value = state.outlet;
+    outletLabel.hidden = role.outlets.length < 2;
+    sidebar.innerHTML = "<h2>Workspace</h2><ul>" + role.nav.map(([symbol,label],index) => '<li' + (index === 0 ? ' aria-current="page"' : "") + '>' + icon(symbol) + label + "</li>").join("") + "</ul>";
+    main.innerHTML = '<div class="cafe-top"><div><h1>' + role.title + '</h1><div class="cafe-caption">' + outlets[state.outlet].name + (state.role === "guest" ? "" : " · Today") + "</div></div></div>" + content() +
+      (state.notice ? '<div class="cafe-note" role="status">' + state.notice + "</div>" : "");
+    if (typeof window.lucide?.createIcons === "function") window.lucide.createIcons({attrs:{width:16,height:16}});
+  }
+  roleSelect.replaceChildren(...Object.entries(roles).map(([key,role]) => new Option(role.name,key)));
+  restore(window.openai?.widgetState);
+  render();
+  roleSelect.addEventListener("change",() => {
+    scope({role:roleSelect.value,outlet:state.outlet});
+    state.cart = [];
+    state.ready.clear();
+    state.table = "";
+    state.notice = "";
+    render();
+    remember();
+  });
+  outletSelect.addEventListener("change",() => {
+    scope({role:state.role,outlet:outletSelect.value});
+    state.cart = [];
+    state.ready.clear();
+    state.table = "";
+    state.notice = "";
+    render();
+    remember();
+  });
+  main.addEventListener("click",event => {
+    const control = event.target.closest("button[data-action]");
+    if (!control) return;
+    const action = control.dataset.action;
+    state.notice = "";
+    if (action.startsWith("add-")) state.cart.push(Number(action.slice(4)));
+    if (action === "clear") state.cart = [];
+    if (action === "review") state.notice = "Order review · " + state.cart.length + " items · " + money(state.cart.reduce((amount,index) => amount + menu[index].price,0));
+    if (action.startsWith("table-")) state.table = action.slice(6);
+    if (action.startsWith("ready-")) {
+      const ticket = action.slice(6);
+      if (state.ready.has(ticket)) state.ready.delete(ticket);
+      else state.ready.add(ticket);
+    }
+    if (action === "handoff") state.ready.add("A042");
+    render();
+    const replacement = Array.from(main.querySelectorAll("button[data-action]")).find(element => element.dataset.action === action);
+    if (replacement && !replacement.disabled) replacement.focus();
+  });
+  window.addEventListener("openai:set_globals",event => {
+    const saved = event.detail?.globals?.widgetState;
+    if (!saved?.modelContent) return;
+    const previous = [state.role,state.outlet];
+    restore(saved);
+    if (state.role === previous[0] && state.outlet === previous[1]) return;
+    state.cart = [];
+    state.ready.clear();
+    state.table = "";
+    state.notice = "";
+    render();
+  });
+})();
+</script>

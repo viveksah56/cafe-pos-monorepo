@@ -1,0 +1,3 @@
+#include "Release.xcconfig"
+CAFE_POS_DISPLAY_NAME=Cafe POS Staging
+PRODUCT_BUNDLE_IDENTIFIER=com.cafepos.cafeposMobile.staging

@@ -1,0 +1,13 @@
+model subscription_plan_prices {
+  slug         String @id
+  version_slug String
+  currency     String @default("NPR")
+  amount_minor Int
+  interval     String
+  version      subscription_plan_versions @relation(fields: [version_slug], references: [slug], onDelete: Restrict)
+  subscriptions business_subscriptions[] @relation("current_price")
+  scheduled     business_subscriptions[] @relation("next_price")
+  invoices      subscription_invoices[]
+
+  @@unique([version_slug, interval])
+}

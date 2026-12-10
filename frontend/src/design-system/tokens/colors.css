@@ -1,0 +1,115 @@
+/* Cafe POS Semantic Color Tokens (Single Source of Truth) */
+:root,
+:root.dark {
+  color-scheme: dark;
+  --background: #121c20;
+  --foreground: #edf4f1;
+  --card: #1b282d;
+  --card-foreground: #edf4f1;
+  --popover: #243339;
+  --popover-foreground: #edf4f1;
+  --sidebar: #152226;
+  --sidebar-foreground: #dbe9e4;
+  --sidebar-accent: #294840;
+  --sidebar-accent-foreground: #dbf7ec;
+  --sidebar-border: #314249;
+  --sidebar-ring: #8adcc0;
+  --primary: #90d9be;
+  --primary-foreground: #102d25;
+  --ember: #e8ae78;
+  --ember-foreground: #2b1b10;
+  --secondary: #26363c;
+  --secondary-foreground: #edf4f1;
+  --muted: #243239;
+  --muted-foreground: #aebfbe;
+  --accent: #2b423f;
+  --accent-foreground: #ddf6ec;
+  --destructive: #ffb4ab;
+  --success: #72dab0;
+  --warning: #f5c382;
+  --info: #9bcef3;
+
+  /* Semantic Status Surfaces */
+  --status-success-fg: #4edea3;
+  --status-success-bg: color-mix(in oklab, #4edea3 14%, transparent);
+  --status-success-border: color-mix(in oklab, #4edea3 35%, transparent);
+  --status-warning-fg: #f8bb73;
+  --status-warning-bg: color-mix(in oklab, #f8bb73 14%, transparent);
+  --status-warning-border: color-mix(in oklab, #f8bb73 35%, transparent);
+  --status-danger-fg: #ffb4ab;
+  --status-danger-bg: color-mix(in oklab, #ffb4ab 14%, transparent);
+  --status-danger-border: color-mix(in oklab, #ffb4ab 35%, transparent);
+  --status-info-fg: #7dd3fc;
+  --status-info-bg: color-mix(in oklab, #7dd3fc 14%, transparent);
+  --status-info-border: color-mix(in oklab, #7dd3fc 35%, transparent);
+
+  /* Thermal Receipt Paper Tokens */
+  --receipt-paper: #fffdf3;
+  --receipt-ink: #2b2118;
+  --receipt-muted: #614d3f;
+
+  --chart-1: #90d9be;
+  --chart-2: #e8ae78;
+  --chart-3: #9bcef3;
+  --chart-4: #c0b6f0;
+  --chart-5: #aec1b4;
+  --border: #34464c;
+  --input: #53696f;
+  --ring: #a4e5ce;
+}
+
+:root.light {
+  color-scheme: light;
+  --background: #eef3f1;
+  --foreground: #1a2628;
+  --card: #fcfefd;
+  --card-foreground: #1a2628;
+  --popover: #fcfefd;
+  --popover-foreground: #1a2628;
+  --sidebar: #152226;
+  --sidebar-foreground: #dbe9e4;
+  --sidebar-accent: #294840;
+  --sidebar-accent-foreground: #dbf7ec;
+  --sidebar-border: #314249;
+  --sidebar-ring: #8adcc0;
+  --primary: #216756;
+  --primary-foreground: #f5fffb;
+  --ember: #a35d36;
+  --ember-foreground: #fffdf8;
+  --secondary: #e4eeea;
+  --secondary-foreground: #1a2628;
+  --muted: #e7efed;
+  --muted-foreground: #4e6264;
+  --accent: #dceee6;
+  --accent-foreground: #194c41;
+  --destructive: #b42318;
+  --success: #146a51;
+  --warning: #925515;
+  --info: #205f84;
+
+  --status-success-fg: #0f7b52;
+  --status-success-bg: color-mix(in oklab, #0f7b52 12%, transparent);
+  --status-success-border: color-mix(in oklab, #0f7b52 30%, transparent);
+  --status-warning-fg: #9a5508;
+  --status-warning-bg: color-mix(in oklab, #b4690e 12%, transparent);
+  --status-warning-border: color-mix(in oklab, #b4690e 30%, transparent);
+  --status-danger-fg: #b42318;
+  --status-danger-bg: color-mix(in oklab, #b42318 12%, transparent);
+  --status-danger-border: color-mix(in oklab, #b42318 30%, transparent);
+  --status-info-fg: #0369a1;
+  --status-info-bg: color-mix(in oklab, #0369a1 12%, transparent);
+  --status-info-border: color-mix(in oklab, #0369a1 30%, transparent);
+
+  --receipt-paper: #fffdf3;
+  --receipt-ink: #2b2118;
+  --receipt-muted: #614d3f;
+
+  --chart-1: #216756;
+  --chart-2: #a35d36;
+  --chart-3: #205f84;
+  --chart-4: #694eaa;
+  --chart-5: #566a60;
+  --border: #d4e0dd;
+  --input: #9eafaf;
+  --ring: #216756;
+}

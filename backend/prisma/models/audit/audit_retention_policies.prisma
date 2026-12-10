@@ -1,0 +1,13 @@
+model audit_retention_policies {
+  slug                  String   @id
+  business_slug         String
+  version               Int
+  active_retention_days Int      @default(365)
+  archive_after_days    Int      @default(90)
+  disposal_enabled      Boolean  @default(false)
+  created_by_user_slug  String
+  created_at            DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([business_slug, version], map: "audit_retention_policies_business_version_key")
+  @@index([business_slug, created_at(sort: Desc)], map: "audit_retention_policies_business_created_idx")
+}

@@ -1,0 +1,40 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model users {
+  slug                             String                @id
+  business_slug                    String
+  email                            String                @unique
+  name                             String
+  role_slug                        String
+  password_hash                    String
+  active                           Boolean               @default(true)
+  removed_at                       DateTime?             @db.Timestamptz(6)
+  billing_settlements billing_settlements[]
+  billing_tenders billing_tenders[]
+  billing_refunds billing_refunds[]
+  bills bills[]
+  fiscal_documents fiscal_documents[]
+  resource_kind                    String                @default("user")
+  drawers_drawers_closed_byTousers drawers[]             @relation("drawers_closed_byTousers")
+  drawers_drawers_opened_byTousers drawers[]             @relation("drawers_opened_byTousers")
+  drawer_movements                 drawer_movements[]
+  purchase_orders                  purchase_orders[]
+  stock_transfers                  stock_transfers[]
+  held_orders                      held_orders[]
+  invoices                         invoices[]
+  scheduled_orders scheduled_orders[]
+  orders                           orders[]
+  outlet_memberships               outlet_memberships[]
+  staff_sessions                   staff_sessions[]
+  staff_invitations                 staff_invitations[]
+  staff_password_resets             staff_password_resets[]
+  password_reset_tokens            password_reset_tokens[]
+  user_mfa_methods                 user_mfa_methods[]
+  mfa_recovery_codes               mfa_recovery_codes[]
+  auth_challenges                  auth_challenges[]
+  account_recovery_requests        account_recovery_requests[]
+  station_memberships              station_memberships[]
+  stock_movements                  stock_movements[]
+  businesses                       businesses            @relation(fields: [business_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs                   resource_slugs        @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "users_registry_fkey")
+  roles                            roles                 @relation(fields: [role_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+}

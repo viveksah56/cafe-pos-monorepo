@@ -1,0 +1,37 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model outlets {
+  slug                String                @id
+  business_slug       String
+  name                String
+  time_zone           String                @default("Asia/Kathmandu")
+  currency            String                @default("NPR")
+  tax_enabled         Boolean               @default(false)
+  tax_label           String                @default("VAT")
+  tax_rate_bps        Int                   @default(0)
+  tax_inclusive       Boolean               @default(true)
+  tax_id              String?
+  receipt_header      String?
+  receipt_footer      String?
+  receipt_show_tax_id Boolean               @default(false)
+  billing_settlements billing_settlements[]
+  billing_tenders billing_tenders[]
+  billing_refunds billing_refunds[]
+  outlet_payment_gateways outlet_payment_gateways[]
+  fiscal_documents fiscal_documents[]
+  resource_kind      String               @default("outlet")
+  suppliers          suppliers[]
+  purchase_orders    purchase_orders[]
+  held_orders        held_orders[]
+  dining_tables      dining_tables[]
+  orders             orders[]
+  outlet_memberships outlet_memberships[]
+  outlet_sequences   outlet_sequences[]
+  businesses         businesses           @relation(fields: [business_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs     resource_slugs       @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "outlets_registry_fkey")
+  products           products[]
+  registers          registers[]
+  stations           stations[]
+  scheduled_orders scheduled_orders[]
+  stock_items        stock_items[]
+  devices            devices[]
+}

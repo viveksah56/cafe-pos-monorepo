@@ -1,0 +1,20 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model order_lines {
+  slug           String         @id
+  order_slug     String
+  product_slug   String
+  station_slug   String
+  name           String
+  variant        String?
+  extra_names    String[]       @default([])
+  quantity       Int
+  unit_paisa     Int
+  notes          String?
+  position       Int
+  bill_items     bill_items[]
+  resource_kind  String         @default("line")
+  orders         orders         @relation(fields: [order_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  products       products       @relation(fields: [product_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "order_lines_registry_fkey")
+  stations       stations       @relation(fields: [station_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+}

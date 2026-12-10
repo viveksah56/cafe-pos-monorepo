@@ -1,0 +1,18 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model stock_items {
+  slug            String            @id
+  outlet_slug     String
+  name            String
+  unit            String
+  quantity        Int
+  threshold       Int
+  version         Int               @default(1)
+  resource_kind   String            @default("stock")
+  purchase_lines  purchase_lines[]
+  outbound        stock_transfers[] @relation("transfer_source")
+  inbound         stock_transfers[] @relation("transfer_destination")
+  recipes         recipes[]
+  outlets         outlets           @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs  resource_slugs    @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "stock_items_registry_fkey")
+  stock_movements stock_movements[]
+}

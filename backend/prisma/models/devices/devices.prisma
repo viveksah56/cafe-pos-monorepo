@@ -1,0 +1,18 @@
+model devices {
+  slug                  String         @id
+  resource_kind         String         @default("device")
+  outlet_slug           String
+  station_slug          String?
+  label                 String
+  kind                  String
+  enrollment_hash       String         @unique
+  enrollment_expires_at DateTime       @db.Timestamptz(6)
+  access_hash           String?        @unique
+  access_expires_at     DateTime?      @db.Timestamptz(6)
+  revoked_at            DateTime?      @db.Timestamptz(6)
+  resource_slugs        resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "devices_registry_fkey")
+  outlets               outlets        @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  stations              stations?      @relation(fields: [station_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([outlet_slug])
+}

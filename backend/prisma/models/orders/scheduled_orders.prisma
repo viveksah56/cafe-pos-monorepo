@@ -1,0 +1,22 @@
+model scheduled_orders {
+  slug                 String          @id
+  outlet_slug          String
+  order_slug           String?         @unique
+  created_by           String
+  channel              String
+  customer_name        String
+  contact              String
+  address              String?
+  scheduled_at         DateTime        @db.Timestamptz(6)
+  created_at           DateTime        @default(now()) @db.Timestamptz(6)
+  items                Json
+  expected_total_paisa Int
+  status               String          @default("scheduled")
+  version              Int             @default(1)
+  resource_kind        String          @default("scheduled-order")
+  outlets              outlets         @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  orders               orders?         @relation(fields: [order_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users                users           @relation(fields: [created_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs       resource_slugs  @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "scheduled_orders_registry_fkey")
+  @@index([outlet_slug, scheduled_at], map: "scheduled_orders_due")
+}

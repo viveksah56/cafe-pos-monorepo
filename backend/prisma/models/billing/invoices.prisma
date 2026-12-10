@@ -1,0 +1,25 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model invoices {
+  slug           String         @id
+  order_slug     String         @unique(map: "invoice_legacy_order", where: raw("(bill_slug IS NULL)"))
+  drawer_slug    String?
+  bill_slug      String?        @unique
+  outlet_date    DateTime?      @db.Date
+  number         String
+  total_paisa    Int
+  tendered_paisa Int
+  issued_at      DateTime       @default(now()) @db.Timestamptz(6)
+  issued_by      String
+  resource_kind  String         @default("invoice")
+  drawer_movements drawer_movements?
+  fiscal_documents fiscal_documents[]
+  billing_refunds billing_refunds[]
+  bills          bills?         @relation(fields: [bill_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  drawers        drawers?        @relation(fields: [drawer_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users          users          @relation(fields: [issued_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  orders         orders         @relation(fields: [order_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "invoices_registry_fkey")
+
+  @@index([order_slug], map: "invoice_order_history")
+  @@index([drawer_slug], map: "invoice_drawer_cash")
+}

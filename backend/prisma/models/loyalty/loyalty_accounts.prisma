@@ -1,0 +1,12 @@
+model loyalty_accounts {
+  slug           String   @id
+  business_slug  String
+  customer_slug  String
+  program_slug   String
+  points_balance Int      @default(0)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([business_slug, customer_slug], map: "loyalty_accounts_business_customer_key")
+  @@index([business_slug])
+}

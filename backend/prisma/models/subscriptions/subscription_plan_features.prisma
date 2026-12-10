@@ -1,0 +1,9 @@
+model subscription_plan_features {
+  version_slug String
+  feature_key  String
+  enabled      Boolean
+  quota        Int?
+  version      subscription_plan_versions @relation(fields: [version_slug], references: [slug], onDelete: Restrict)
+
+  @@id([version_slug, feature_key])
+}

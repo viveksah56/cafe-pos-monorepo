@@ -1,0 +1,7 @@
+# Fiscal submission lifecycle
+
+The historical display uses the stored queued, sending, acknowledged and review states. A stored acknowledged state with a missing or non-200 code displays as review. Rendering does not modify the stored record. The callback or response transport does not have permission to post ledger updates.
+
+The isolated adapter tests only accept complete documented scalar response values on successful HTTP exchanges. Code 200 is the documented acknowledgment. Code 100 concerns credentials. Code 101 differs by operation and needs reconciliation rather than automatic resubmission. Codes 102 through 104 describe processing or model errors. Code 105 is documented for sales returns. Unknown values, malformed bodies, network failures and timeouts have uncertain outcomes. [IRD CBMS API specification](https://ird.gov.np/public/pdf/976029276.pdf#page=1)
+
+The existing stage and submit routes enforce outlet scope and permissions, then return `FISCAL_SNAPSHOT_REQUIRED` when the write is unavailable. List metadata reports both preparation and live submission disabled. The adapter uses a fixed HTTPS host, rejects redirects, and is exercised using an injected test transport. No automatic submission, retry, delayed queue or operator acceptance override is enabled. Future activation requires approved timing, historical snapshot policy, durable attempt auditing and external qualification.

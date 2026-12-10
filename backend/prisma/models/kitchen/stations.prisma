@@ -1,0 +1,15 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model stations {
+  slug                String                @id
+  outlet_slug         String
+  name                String
+  kind                String
+  resource_kind       String                @default("station")
+  order_lines         order_lines[]
+  products            products[]
+  station_memberships station_memberships[]
+  outlets             outlets               @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs      resource_slugs        @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "stations_registry_fkey")
+  tickets             tickets[]
+  devices             devices[]
+}

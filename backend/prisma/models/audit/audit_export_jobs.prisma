@@ -1,0 +1,16 @@
+model audit_export_jobs {
+  slug                   String   @id
+  business_slug          String
+  outlet_slug            String?
+  requested_by_user_slug String
+  format                 String
+  filters_json           Json     @default("{}")
+  record_count           Int
+  checksum_sha256        String
+  status                 String   @default("completed")
+  expires_at             DateTime @db.Timestamptz(6)
+  created_at             DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([business_slug, created_at(sort: Desc)], map: "audit_export_jobs_business_created_idx")
+  @@index([expires_at], map: "audit_export_jobs_expires_idx")
+}

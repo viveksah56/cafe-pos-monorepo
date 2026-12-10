@@ -1,0 +1,21 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model businesses {
+  slug              String              @id
+  name              String
+  tagline           String?
+  logo_url          String?
+  accent_color      String?
+  support_email     String?
+  support_phone     String?
+  website_url       String?
+  resource_kind     String              @default("business")
+  resource_slugs    resource_slugs      @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "businesses_registry_fkey")
+  outlets           outlets[]
+  roles             roles[]
+  staff_invitations staff_invitations[]
+  users                   users[]
+  subscription            business_subscriptions?
+  custom_plan_assignments custom_plan_assignments[]
+  custom_plan_requests    custom_plan_requests[]
+  support_tickets         support_tickets[]
+}

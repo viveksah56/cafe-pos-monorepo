@@ -1,0 +1,11 @@
+model delivery_events {
+  slug            String   @id
+  delivery_slug   String
+  actor_user_slug String?
+  from_status     String?
+  to_status       String
+  note            String?
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([delivery_slug, created_at(sort: Asc)])
+}

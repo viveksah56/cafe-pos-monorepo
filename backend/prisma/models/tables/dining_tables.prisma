@@ -1,0 +1,16 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model dining_tables {
+  slug            String         @id
+  outlet_slug     String
+  name            String
+  seats           Int            @db.SmallInt
+  party_size      Int            @default(0) @db.SmallInt
+  version         Int            @default(1)
+  guest_orders    guest_orders[]
+  reservations    reservations[]
+  menu_token_hash String?        @unique
+  resource_kind   String         @default("table")
+  outlets         outlets        @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs  resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "dining_tables_registry_fkey")
+  orders          orders[]
+}

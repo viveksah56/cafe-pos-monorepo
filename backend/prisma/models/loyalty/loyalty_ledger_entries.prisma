@@ -1,0 +1,16 @@
+model loyalty_ledger_entries {
+  slug           String   @id
+  business_slug  String
+  outlet_slug    String?
+  account_slug   String
+  event_type     String
+  points_delta   Int
+  reference_type String?
+  reference_slug String?
+  rule_version   Int
+  reason         String?
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([business_slug, event_type, reference_type, reference_slug], map: "loyalty_ledger_idempotency_key")
+  @@index([account_slug, created_at(sort: Desc)])
+}

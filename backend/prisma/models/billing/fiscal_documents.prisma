@@ -1,0 +1,30 @@
+model fiscal_documents {
+  slug            String           @id
+  outlet_slug     String
+  invoice_slug    String           @unique(map: "fiscal_invoice_once", where: raw("(refund_slug IS NULL)"))
+  refund_slug     String?          @unique
+  created_by      String
+  seller_pan      String
+  buyer_pan       String
+  buyer_name      String
+  fiscal_year     String
+  document_number String
+  document_date   String
+  kind            String
+  taxable_paisa   Int
+  vat_paisa       Int
+  exempt_paisa    Int
+  status          String           @default("queued")
+  cbms_code       Int?
+  submitted_at    DateTime?        @db.Timestamptz(6)
+  created_at      DateTime         @default(now()) @db.Timestamptz(6)
+  resource_kind   String           @default("fiscal")
+  outlets         outlets          @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  invoices        invoices         @relation(fields: [invoice_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  billing_refunds billing_refunds? @relation(fields: [refund_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users           users            @relation(fields: [created_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs  resource_slugs   @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "fiscal_documents_registry_fkey")
+
+  @@unique([seller_pan, fiscal_year, kind, document_number])
+  @@index([outlet_slug, created_at(sort: Desc)], map: "fiscal_documents_outlet")
+}

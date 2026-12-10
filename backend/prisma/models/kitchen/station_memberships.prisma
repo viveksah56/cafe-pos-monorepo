@@ -1,0 +1,8 @@
+model station_memberships {
+  user_slug    String
+  station_slug String
+  stations     stations @relation(fields: [station_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users        users    @relation(fields: [user_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_slug, station_slug])
+}

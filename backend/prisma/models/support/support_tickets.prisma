@@ -1,0 +1,30 @@
+model support_tickets {
+  slug           String                    @id
+  business_slug  String
+  requester_slug String
+  subject        String
+  category       String                    @default("general")
+  priority       String                    @default("normal")
+  status         String                    @default("open")
+  assigned_to    String?
+  resolved_at    DateTime?                 @db.Timestamptz(6)
+  created_at     DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime                  @updatedAt @db.Timestamptz(6)
+  business       businesses                @relation(fields: [business_slug], references: [slug], onDelete: Restrict)
+  messages       support_ticket_messages[]
+
+  @@index([business_slug, status])
+  @@index([status, priority, created_at])
+}
+
+model support_ticket_messages {
+  slug        String          @id
+  ticket_slug String
+  sender_slug String
+  is_internal Boolean         @default(false)
+  body        String
+  created_at  DateTime        @default(now()) @db.Timestamptz(6)
+  ticket      support_tickets @relation(fields: [ticket_slug], references: [slug], onDelete: Restrict)
+
+  @@index([ticket_slug, created_at])
+}

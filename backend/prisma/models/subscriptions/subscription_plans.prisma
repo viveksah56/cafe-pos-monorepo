@@ -1,0 +1,23 @@
+model subscription_plans {
+  slug            String   @id
+  name            String
+  description     String
+  active          Boolean  @default(false)
+  plan_type       String   @default("standard")
+  status          String   @default("published")
+  visibility      String   @default("public")
+  is_recommended  Boolean  @default(false)
+  display_order   Int      @default(100)
+  badge_label     String?
+  icon_name       String?
+  accent_color    String?
+  support_level   String   @default("standard")
+  is_quote_based  Boolean  @default(false)
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @updatedAt @db.Timestamptz(6)
+  versions        subscription_plan_versions[]
+  assignments     custom_plan_assignments[]
+  quoted_requests custom_plan_requests[]     @relation("quoted_plan")
+
+  @@index([status, visibility, display_order])
+}

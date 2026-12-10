@@ -1,0 +1,21 @@
+model staff_invitations {
+  slug               String         @id
+  resource_kind      String         @default("invitation")
+  business_slug      String
+  email              String
+  role_slug          String
+  outlet_slugs       String[]
+  station_slugs      String[]       @default([])
+  token_hash         String         @unique
+  issued_by_slug     String
+  expires_at         DateTime       @db.Timestamptz(6)
+  accepted_at        DateTime?      @db.Timestamptz(6)
+  revoked_at         DateTime?      @db.Timestamptz(6)
+  resource_slugs     resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "staff_invitations_registry_fkey")
+  businesses         businesses     @relation(fields: [business_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  roles              roles          @relation(fields: [role_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  issuer             users          @relation(fields: [issued_by_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([business_slug, email])
+  @@index([issued_by_slug])
+}

@@ -1,0 +1,22 @@
+model bills {
+  slug              String            @id
+  order_slug        String
+  created_by        String
+  position          Int
+  subtotal_paisa    Int
+  discount_paisa    Int
+  charge_paisa      Int
+  adjustment_reason String?
+  total_paisa       Int
+  version           Int               @default(1)
+  created_at        DateTime          @default(now()) @db.Timestamptz(6)
+  resource_kind     String            @default("bill")
+  bill_items        bill_items[]
+  billing_tenders   billing_tenders[]
+  invoices          invoices?
+  orders            orders            @relation(fields: [order_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users             users             @relation(fields: [created_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs    resource_slugs    @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "bills_registry_fkey")
+
+  @@unique([order_slug, position])
+}

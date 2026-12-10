@@ -1,0 +1,11 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "./generated"
+  previewFeatures     = ["partialIndexes"]
+  importFileExtension = "js"
+  moduleFormat        = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}

@@ -1,0 +1,33 @@
+{
+  "terminology": {
+    "business": "Business",
+    "payment": "Payment",
+    "startPayment": "Start payment",
+    "sendToKitchen": "Send to kitchen",
+    "orderType": "Order type",
+    "amountDue": "Amount due",
+    "checkPayments": "Check payments",
+    "purchasing": "Purchasing",
+    "adjustStock": "Adjust stock",
+    "includedFeatures": "Included features",
+    "usageLimit": "Usage limit",
+    "paymentSettings": "Payment settings",
+    "signIn": "Sign in",
+    "twoStepVerification": "Two-step verification",
+    "paymentNeedsChecking": "Payment needs checking"
+  },
+  "errors": {
+    "INSUFFICIENT_STOCK": "Not enough stock available.",
+    "REGISTER_NOT_OPEN": "Open your cash register before accepting cash payments.",
+    "DRAWER_NOT_OPEN": "Open your cash register before taking payments.",
+    "PAYMENT_REQUIRES_REVIEW": "We couldn't confirm this payment yet. Check its status before trying again.",
+    "ORDER_VERSION_CONFLICT": "This order has changed. Refresh to see the latest details.",
+    "TABLE_CHANGED": "This table has changed. Refresh to see the latest details.",
+    "DRAWER_CHANGED": "This cash register has changed. Refresh and try again.",
+    "BILL_NOT_SETTLED": "Confirm the full payment before issuing a receipt.",
+    "TENANT_ACCESS_DENIED": "You don't have access to this business.",
+    "SUBSCRIPTION_LIMIT_EXCEEDED": "You've reached your plan's limit.",
+    "NETWORK_ERROR": "Couldn't connect. Check your internet connection and try again.",
+    "REQUEST_TIMEOUT": "The request took too long. Please try again."
+  }
+}

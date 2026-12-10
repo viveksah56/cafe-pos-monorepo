@@ -1,0 +1,14 @@
+model account_recovery_requests {
+  slug                  String    @id
+  user_slug             String
+  business_slug         String
+  status                String    @default("pending")
+  verification_evidence String
+  reviewed_by_user_slug String?
+  resolved_at           DateTime? @db.Timestamptz(6)
+  created_at            DateTime  @default(now()) @db.Timestamptz(6)
+  users                 users     @relation(fields: [user_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([business_slug, status, created_at(sort: Desc)])
+  @@index([user_slug, created_at(sort: Desc)])
+}

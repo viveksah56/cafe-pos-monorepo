@@ -1,0 +1,13 @@
+model couriers {
+  slug         String   @id
+  business_slug String
+  outlet_slug  String
+  name         String
+  phone        String
+  vehicle_type String
+  available    Boolean  @default(true)
+  active       Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([business_slug, outlet_slug, available])
+}

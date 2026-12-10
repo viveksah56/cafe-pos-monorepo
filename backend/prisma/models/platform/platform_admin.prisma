@@ -1,0 +1,35 @@
+model platform_settings {
+  key        String   @id
+  category   String
+  value      Json     @default("{}")
+  updated_by String?
+  updated_at DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([category])
+}
+
+model platform_feature_flags {
+  key               String   @id
+  enabled           Boolean  @default(false)
+  description       String   @default("")
+  rollout_scope     String   @default("global")
+  target_businesses Json     @default("[]")
+  updated_by        String?
+  updated_at        DateTime @updatedAt @db.Timestamptz(6)
+}
+
+model announcements {
+  slug         String    @id
+  title        String
+  body         String
+  severity     String    @default("info")
+  status       String    @default("draft")
+  target_scope String    @default("all")
+  published_at DateTime? @db.Timestamptz(6)
+  expires_at   DateTime? @db.Timestamptz(6)
+  created_by   String
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @updatedAt @db.Timestamptz(6)
+
+  @@index([status, published_at])
+}

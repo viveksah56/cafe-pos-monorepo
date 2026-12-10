@@ -1,0 +1,104 @@
+name: Cafe Pos checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: cafepos_ci
+          POSTGRES_PASSWORD: cafepos_ci_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cafepos_ci"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://cafepos_ci:cafepos_ci_test@127.0.0.1:5432/postgres
+      PUBLIC_ORIGIN: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Audit backend build dependencies
+        run: npm audit --audit-level=high
+      - name: Audit backend production dependencies
+        if: ${{ !cancelled() }}
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm run build
+      - run: npx --no-install prisma validate
+      - run: npm run test:unit
+      - run: node scripts/test-postgres.mjs
+
+  ingress-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate merged Compose configuration and rendered HTTPS ingress
+        env:
+          CAFE_POS_INGRESS_HOST: cafe.example.test
+          POSTGRES_PASSWORD: test-placeholder-unused
+          AUTH_TOKEN_SECRET: test-placeholder-unused
+        run: |
+          export CAFE_POS_TLS_DIR="$RUNNER_TEMP/cafe-tls"
+          mkdir "$CAFE_POS_TLS_DIR"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=$CAFE_POS_INGRESS_HOST" \
+            -keyout "$CAFE_POS_TLS_DIR/privkey.pem" -out "$CAFE_POS_TLS_DIR/fullchain.pem"
+          docker compose -f docker-compose.yml -f docker-compose.production.yml config --quiet
+          docker run --rm -e CAFE_POS_INGRESS_HOST -e "CAFE_POS_WEB_ORIGIN=https://$CAFE_POS_INGRESS_HOST" \
+            -e 'NGINX_ENVSUBST_FILTER=^CAFE_POS_' \
+            -v "$CAFE_POS_TLS_DIR:/etc/cafe-tls:ro" \
+            -v "$PWD/infrastructure/nginx/cafe-pos.production.conf.template:/etc/nginx/templates/default.conf.template:ro" \
+            nginx:alpine nginx -t
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+      - run: npm test
+
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the Flutter revision matching the current Dart and lockfile
+        run: |
+          git clone --filter=blob:none https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" checkout ab2912035e160d9cad6306df307576da6128ebdb
+          printf '%s\n' "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build bundle --no-pub --dart-define=APP_ENV=staging --dart-define=CAFE_POS_API_ORIGIN=https://staging.example.test

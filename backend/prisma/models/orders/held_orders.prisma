@@ -1,0 +1,15 @@
+model held_orders {
+  slug           String         @id
+  outlet_slug    String
+  owner_slug     String
+  name           String
+  items          Json
+  created_at     DateTime       @default(now()) @db.Timestamptz(6)
+  resolved_at    DateTime?      @db.Timestamptz(6)
+  resource_kind  String         @default("held-order")
+  outlets        outlets        @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users          users          @relation(fields: [owner_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "held_orders_registry_fkey")
+
+  @@index([outlet_slug, owner_slug, created_at], map: "held_orders_scope")
+}

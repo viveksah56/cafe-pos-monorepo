@@ -1,0 +1,8 @@
+model outlet_memberships {
+  user_slug   String
+  outlet_slug String
+  outlets     outlets @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users       users   @relation(fields: [user_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_slug, outlet_slug])
+}

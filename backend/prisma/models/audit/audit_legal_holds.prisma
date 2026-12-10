@@ -1,0 +1,16 @@
+model audit_legal_holds {
+  slug                 String    @id
+  business_slug        String
+  outlet_slug          String?
+  reason               String
+  reference_code       String?
+  target_kind          String?
+  target_slug          String?
+  active               Boolean   @default(true)
+  placed_by_user_slug  String
+  released_by_user_slug String?
+  released_at          DateTime? @db.Timestamptz(6)
+  created_at           DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([business_slug, active, created_at(sort: Desc)], map: "audit_legal_holds_business_active_idx")
+}

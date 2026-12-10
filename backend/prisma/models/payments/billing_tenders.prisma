@@ -1,0 +1,44 @@
+model billing_tenders {
+  slug             String            @id
+  bill_slug        String
+  outlet_slug      String
+  settlement_slug String?
+  billing_settlements billing_settlements? @relation(fields: [settlement_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  drawer_slug      String?
+  actor_slug       String
+  method           String
+  status           String
+  amount_paisa     Int
+  change_paisa     Int               @default(0)
+  reference        String?
+  provider_profile String?
+  checkout_state   String?
+  checkout_url     String?
+  checkout_expires_at DateTime?    @db.Timestamptz(6)
+  payment_currency String?
+  checkout_reference String?
+  checkout_started_at DateTime? @db.Timestamptz(6)
+  review_reason String?
+  last_verified_at DateTime? @db.Timestamptz(6)
+  recovery_version Int @default(1)
+  merchant_scope String?
+  verified_reference String?
+  business_date    DateTime          @db.Date
+  created_at       DateTime          @default(now()) @db.Timestamptz(6)
+  confirmed_at     DateTime?         @db.Timestamptz(6)
+  resource_kind    String            @default("tender")
+  billing_refunds  billing_refunds[]
+  bills            bills             @relation(fields: [bill_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  outlets          outlets           @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  drawers          drawers?          @relation(fields: [drawer_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users            users             @relation(fields: [actor_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs   resource_slugs    @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "billing_tenders_registry_fkey")
+
+  @@unique([outlet_slug, method, reference])
+  @@unique([merchant_scope, verified_reference], map: "billing_tenders_merchant_reference")
+  @@index([outlet_slug, status, method, slug], map: "billing_tenders_review_queue")
+  @@index([settlement_slug], map: "billing_tenders_settlement")
+  @@index([drawer_slug], map: "billing_tenders_drawer")
+  @@index([bill_slug], map: "billing_tenders_bill")
+  @@index([outlet_slug, business_date], map: "billing_tenders_outlet_date")
+}

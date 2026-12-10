@@ -1,0 +1,11 @@
+model purchase_lines {
+  purchase_slug   String
+  stock_slug      String
+  received_quantity Int @default(0)
+  quantity        Int
+  cost_paisa      Int
+  purchase_orders purchase_orders @relation(fields: [purchase_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  stock_items     stock_items     @relation(fields: [stock_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([purchase_slug, stock_slug])
+}

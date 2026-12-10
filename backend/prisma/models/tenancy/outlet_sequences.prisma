@@ -1,0 +1,9 @@
+model outlet_sequences {
+  outlet_slug   String
+  business_date DateTime @db.Date
+  kind          String
+  next_value    Int
+  outlets       outlets  @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([outlet_slug, business_date, kind])
+}

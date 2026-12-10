@@ -1,0 +1,15 @@
+model audit_archive_batches {
+  slug                String    @id
+  business_slug       String
+  policy_slug         String?
+  from_date           DateTime  @db.Timestamptz(6)
+  to_date             DateTime  @db.Timestamptz(6)
+  record_count        Int
+  checksum_sha256     String
+  storage_location    String
+  verification_status String    @default("verified")
+  verified_at         DateTime? @db.Timestamptz(6)
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([business_slug, created_at(sort: Desc)], map: "audit_archive_batches_business_created_idx")
+}

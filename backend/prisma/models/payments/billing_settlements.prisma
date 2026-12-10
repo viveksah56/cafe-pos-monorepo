@@ -1,0 +1,22 @@
+model billing_settlements {
+  slug              String           @id
+  outlet_slug       String
+  actor_slug        String
+  method            String
+  deposit_reference String
+  settlement_date   DateTime         @db.Date
+  gross_paisa       Int
+  refund_paisa      Int
+  fee_paisa         Int
+  net_paisa         Int
+  created_at        DateTime         @default(now()) @db.Timestamptz(6)
+  resource_kind     String           @default("settlement")
+  billing_tenders   billing_tenders[]
+  billing_refunds   billing_refunds[]
+  outlets           outlets          @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users             users            @relation(fields: [actor_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs    resource_slugs   @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "billing_settlements_registry_fkey")
+
+  @@unique([outlet_slug, method, deposit_reference])
+  @@index([outlet_slug, settlement_date(sort: Desc)], map: "billing_settlements_outlet_date")
+}

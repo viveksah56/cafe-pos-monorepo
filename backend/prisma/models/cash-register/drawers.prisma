@@ -1,0 +1,26 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model drawers {
+  slug                           String         @id
+  register_slug                  String         @unique(map: "one_active_drawer", where: raw("(status <> 'closed'::text)"))
+  business_date                  DateTime       @db.Date
+  opened_by                      String
+  opened_at                      DateTime       @default(now()) @db.Timestamptz(6)
+  status                         String         @default("open")
+  version                        Int            @default(1)
+  opening_paisa                  Int
+  counted_paisa                  Int?
+  expected_closed_paisa          BigInt?
+  variance_paisa                 BigInt?
+  close_reason                   String?
+  closed_at                      DateTime?      @db.Timestamptz(6)
+  closed_by                      String?
+  billing_tenders billing_tenders[]
+  billing_refunds billing_refunds[]
+  resource_kind                  String         @default("drawer")
+  users_drawers_closed_byTousers users?         @relation("drawers_closed_byTousers", fields: [closed_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  users_drawers_opened_byTousers users          @relation("drawers_opened_byTousers", fields: [opened_by], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  registers                      registers      @relation(fields: [register_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  resource_slugs                 resource_slugs @relation(fields: [slug, resource_kind], references: [slug, kind], onDelete: NoAction, onUpdate: NoAction, map: "drawers_registry_fkey")
+  drawer_movements               drawer_movements[]
+  invoices                       invoices[]
+}

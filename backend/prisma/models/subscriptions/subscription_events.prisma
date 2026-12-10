@@ -1,0 +1,14 @@
+model subscription_events {
+  slug              String @id
+  subscription_slug String
+  event_type        String
+  previous_status   String?
+  new_status        String
+  actor_slug        String?
+  request_ref       String?
+  metadata          Json @default("{}")
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  subscription      business_subscriptions @relation(fields: [subscription_slug], references: [slug], onDelete: Restrict)
+
+  @@index([subscription_slug, slug])
+}

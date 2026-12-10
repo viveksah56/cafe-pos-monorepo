@@ -1,0 +1,112 @@
+# Apply with docker compose -f docker-compose.yml -f docker-compose.production.yml.
+services:
+  db:
+    restart: unless-stopped
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - cafe-pos-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - default
+
+  api:
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PUBLIC_ORIGIN: https://${CAFE_POS_INGRESS_HOST:?Set the production hostname}
+      TRUSTED_PROXY_IPS: 172.29.42.10
+      RATE_LIMIT_STORE: ${RATE_LIMIT_STORE:-redis}
+      RATE_LIMIT_FAIL_CLOSED: ${RATE_LIMIT_FAIL_CLOSED:-false}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-disabled}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_SECURE: ${MAIL_SECURE:-false}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASS: ${MAIL_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      ENABLE_MERCHANT_PAYMENTS: ${ENABLE_MERCHANT_PAYMENTS:-false}
+      QUALIFIED_LIVE_PAYMENT_PROVIDERS: ${QUALIFIED_LIVE_PAYMENT_PROVIDERS:-}
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - default
+      - edge
+
+  jobs:
+    build: backend
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["sh", "-c", "while true; do node dist/src/modules/subscriptions/jobs/run-subscription-lifecycle.js; sleep 300; done"]
+    environment:
+      NODE_ENV: production
+      PGHOST: db
+      PGPORT: '5432'
+      PGDATABASE: cafe_pos_db
+      PGUSER: cafepos
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PUBLIC_ORIGIN: https://${CAFE_POS_INGRESS_HOST:?Set the production hostname}
+      TRUSTED_PROXY_IPS: 172.29.42.10
+      TRUST_PROXY_HOPS: '1'
+      AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:?Set AUTH_TOKEN_SECRET in .env}
+      SUBSCRIPTION_ENFORCEMENT: ${SUBSCRIPTION_ENFORCEMENT:-off}
+      PLATFORM_SUBSCRIPTION_POLICY_REF: ${PLATFORM_SUBSCRIPTION_POLICY_REF:-}
+      PLATFORM_SUBSCRIPTION_TAX_BPS: ${PLATFORM_SUBSCRIPTION_TAX_BPS:-}
+      QUALIFIED_LIVE_PAYMENT_PROVIDERS: ${QUALIFIED_LIVE_PAYMENT_PROVIDERS:-}
+    networks:
+      - default
+
+  web:
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      TZ: UTC
+      NGINX_ENVSUBST_FILTER: '^CAFE_POS_'
+      CAFE_POS_INGRESS_HOST: ${CAFE_POS_INGRESS_HOST:?Set the production hostname}
+      CAFE_POS_WEB_ORIGIN: https://${CAFE_POS_WEB_ORIGIN:-${CAFE_POS_INGRESS_HOST}}
+    ports: !override
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/cafe-pos.production.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${CAFE_POS_TLS_DIR:?Set the certificate directory}:/etc/cafe-tls:ro
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      edge:
+        ipv4_address: 172.29.42.10
+
+volumes:
+  cafe-pos-redis:
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.29.42.0/24

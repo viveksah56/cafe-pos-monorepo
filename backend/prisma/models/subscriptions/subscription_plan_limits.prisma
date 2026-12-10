@@ -1,0 +1,9 @@
+model subscription_plan_limits {
+  version_slug String
+  limit_key    String
+  quota        Int?
+  enforced     Boolean                    @default(true)
+  version      subscription_plan_versions @relation(fields: [version_slug], references: [slug], onDelete: Restrict)
+
+  @@id([version_slug, limit_key])
+}

@@ -1,0 +1,69 @@
+name: Cafe POS browser and API contracts
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * 2'
+
+permissions:
+  contents: read
+
+jobs:
+  browser-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: cafepos_ci
+          POSTGRES_PASSWORD: cafepos_ci_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cafepos_ci"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://cafepos_ci:cafepos_ci_test@127.0.0.1:5432/postgres
+      CONTRACT_REPORT_PATH: ${{ runner.temp }}/cafe-pos-contract-coverage.json
+      E2E_CHROMIUM_ONLY: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '0' || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run db:generate
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - name: Install test browsers
+        working-directory: frontend
+        run: |
+          if [ "$E2E_CHROMIUM_ONLY" = "1" ]; then
+            npx --no-install playwright install --with-deps chromium
+          else
+            npx --no-install playwright install --with-deps chromium firefox webkit
+          fi
+      - name: Run live API contracts and role-based browser workflows
+        working-directory: backend
+        run: node scripts/test-postgres.mjs test:contract test:web
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cafe-pos-verification
+          if-no-files-found: warn
+          path: |
+            frontend/test-results/junit.xml
+            ${{ runner.temp }}/cafe-pos-contract-coverage.json

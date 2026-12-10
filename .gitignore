@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*
+!.env.example
+!.env.*.example
+*.log
+.DS_Store
+coverage/
+apps/server/src/generated/
+frontend/playwright/.auth/
+frontend/playwright-report/
+frontend/test-results/

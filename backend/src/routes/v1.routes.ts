@@ -1,0 +1,70 @@
+import { env } from "@/config/env";
+import { credentialLimit } from "@/middleware/rate-limit.middleware";
+import { salesReportRoutes } from "@/modules/reports/sales/routes/sales-report.routes";
+import { transfersRoutes } from "@/modules/inventory/transfers/routes/transfers.routes";
+import { suppliersRoutes } from "@/modules/suppliers/routes/suppliers.routes";
+import { prepRoutes } from "@/modules/kitchen/routes/prep.routes";
+import { receiptsRoutes } from "@/modules/billing/receipts/routes/receipts.routes";
+import { counterSalesRoutes } from "@/modules/orders/routes/counter-sales.routes";
+import { registerRoutes } from "@/modules/cash-register/routes/register.routes";
+import { catalogRoutes } from "@/modules/catalog/routes/catalog.routes";
+import { Router } from "express";
+import { authRoutes } from "@/modules/auth/routes/auth.routes";
+import { deviceEnrollmentRoutes, deviceRoutes } from "@/modules/devices/routes/device.routes";
+import { staffRoutes } from "@/modules/staff/routes/staff.routes";
+import { roleRoutes } from "@/modules/access-control/routes/roles.routes";
+import { healthRoutes } from "@/modules/health/routes/health.routes";
+import { platformRoutes } from "@/modules/platform/routes/platform.routes";
+import { mailRoutes } from "@/modules/mail/routes/mail.routes";
+import { auditRoutes } from "@/modules/audit/routes/audit.routes";
+import { outletSummaryRoutes } from "@/modules/reports/outlet-summary/routes/outlet-summary.routes";
+import { dashboardRoutes } from "@/modules/reports/dashboards/routes/dashboard.routes";
+import { businessRoutes } from "@/modules/tenants/routes/business.routes";
+import { outletRoutes } from "@/modules/outlets/routes/outlets.routes";
+import { paymentsRoutes } from "@/modules/payments/routes/payments.routes";
+import { fiscalRoutes } from "@/modules/billing/fiscal/routes/fiscal.routes";
+import { billingRoutes } from "@/modules/billing/bills/routes/billing.routes";
+import { readCheckoutLink } from "@/modules/payments/checkout/services/checkout-link";
+
+import { equipmentRoutes } from "@/modules/equipment/routes/equipment.routes";
+import { expoRoutes } from "@/modules/kitchen/expo/routes/expo.routes";
+import { cashRoutes } from "@/modules/cash-register/routes/cash.routes";
+import { scheduledRoutes } from "@/modules/orders/scheduled/routes/scheduled.routes";
+import { floorRoutes } from "@/modules/tables/routes/floor.routes";
+import { heldOrderRoutes } from "@/modules/orders/holds/routes/holds.routes";
+import { guestRoutes, guestStaffRoutes } from "@/modules/guest-ordering/routes/guest.routes";
+import { procurementRoutes } from "@/modules/procurement/routes/procurement.routes";
+import { stockRoutes } from "@/modules/inventory/routes/stock.routes";
+
+import { subscriptionsRoutes } from "@/modules/subscriptions/routes/subscriptions.routes";
+
+import { entitlementRoutes } from "@/modules/subscriptions/entitlements/routes/entitlements.routes";
+import { syncRoutes } from "@/modules/synchronization/routes/sync.routes";
+import { customerRoutes } from "@/modules/customers/routes/customers.routes";
+import { loyaltyBusinessRoutes, loyaltyOutletRoutes } from "@/modules/loyalty/routes/loyalty.routes";
+import { deliveryRoutes } from "@/modules/delivery/routes/delivery.routes";
+
+const routerConfig = Router();
+routerConfig.use(entitlementRoutes);
+routerConfig.use(subscriptionsRoutes);
+
+routerConfig.use("/health", healthRoutes);
+routerConfig.use("/auth", authRoutes);
+routerConfig.use("/staff", staffRoutes);
+routerConfig.use("/roles", roleRoutes);
+routerConfig.use("/devices", deviceRoutes);
+routerConfig.use("/reports", outletSummaryRoutes);
+routerConfig.use("/dashboards", dashboardRoutes);
+routerConfig.use("/platform", platformRoutes);
+routerConfig.use("/platform/mail", mailRoutes);
+routerConfig.use("/audit", auditRoutes);
+routerConfig.use("/business", businessRoutes);
+routerConfig.use("/customers", customerRoutes);
+routerConfig.use("/loyalty", loyaltyBusinessRoutes);
+routerConfig.use("/outlets", outletRoutes);
+routerConfig.use("/outlets", deviceEnrollmentRoutes);
+routerConfig.use("/guest", guestRoutes);
+routerConfig.get("/payments/checkout", credentialLimit("PAYMENT_CHECKOUT_LIMIT", env.RATE_LIMIT_CHECKOUT), readCheckoutLink);
+routerConfig.use("/outlets/:outletSlug", catalogRoutes, registerRoutes, counterSalesRoutes, receiptsRoutes, prepRoutes, billingRoutes, fiscalRoutes, paymentsRoutes, cashRoutes, floorRoutes, scheduledRoutes, heldOrderRoutes, stockRoutes, guestStaffRoutes, procurementRoutes, suppliersRoutes, transfersRoutes, salesReportRoutes, equipmentRoutes, expoRoutes, syncRoutes, loyaltyOutletRoutes, deliveryRoutes);
+
+export default routerConfig;

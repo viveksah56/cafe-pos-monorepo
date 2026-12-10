@@ -1,0 +1,22 @@
+model deliveries {
+  slug                  String    @id
+  business_slug         String
+  outlet_slug           String
+  order_slug            String
+  courier_slug          String?
+  delivery_address      String
+  instructions          String?
+  delivery_fee_paisa    Int       @default(0)
+  cod_collectible_paisa Int       @default(0)
+  cod_collected_paisa   Int       @default(0)
+  cod_remitted          Boolean   @default(false)
+  status                String    @default("REQUESTED")
+  proof_note            String?
+  assigned_at           DateTime? @db.Timestamptz(6)
+  picked_up_at          DateTime? @db.Timestamptz(6)
+  delivered_at          DateTime? @db.Timestamptz(6)
+  created_at            DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@unique([outlet_slug, order_slug], map: "deliveries_outlet_order_key")
+  @@index([business_slug, outlet_slug, status, created_at(sort: Desc)])
+}

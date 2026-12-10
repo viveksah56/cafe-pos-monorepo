@@ -1,0 +1,6 @@
+# Copy to app/android/key.properties for local signed release builds.
+# Never commit real key.properties or *.jks / *.keystore files.
+storeFile=path/to/release-keystore.jks
+storePassword=REPLACE_SECURELY
+keyAlias=REPLACE_SECURELY
+keyPassword=REPLACE_SECURELY

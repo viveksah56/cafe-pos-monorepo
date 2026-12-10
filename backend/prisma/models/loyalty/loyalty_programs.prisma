@@ -1,0 +1,15 @@
+model loyalty_programs {
+  slug                   String   @id
+  business_slug          String
+  name                   String
+  version                Int
+  earn_points            Int
+  earn_per_amount_paisa  Int
+  redeem_points          Int
+  reward_amount_paisa    Int
+  enabled                Boolean  @default(true)
+  created_at             DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([business_slug, version], map: "loyalty_programs_business_version_key")
+  @@index([business_slug, created_at(sort: Desc)])
+}

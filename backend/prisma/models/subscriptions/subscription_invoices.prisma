@@ -1,0 +1,27 @@
+model subscription_invoices {
+  slug               String @id
+  business_slug      String
+  subscription_slug  String
+  price_slug         String
+  invoice_number     String @unique
+  purpose            String
+  currency           String @default("NPR")
+  subtotal_minor     Int
+  tax_minor          Int
+  total_minor        Int
+  tax_basis_points   Int
+  policy_reference   String
+  status             String
+  period_start       DateTime? @db.Timestamptz(6)
+  due_at             DateTime? @db.Timestamptz(6)
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  paid_at            DateTime? @db.Timestamptz(6)
+  receipt_number     String? @unique
+  subscription       business_subscriptions @relation(fields: [subscription_slug, business_slug], references: [slug, business_slug], onDelete: Restrict)
+  price              subscription_plan_prices @relation(fields: [price_slug], references: [slug], onDelete: Restrict)
+  payments           subscription_payments[]
+
+  @@unique([subscription_slug], map: "subscription_one_open_invoice", where: raw("(status = 'open'::text)"))
+  @@unique([subscription_slug, period_start])
+  @@index([business_slug, slug])
+}

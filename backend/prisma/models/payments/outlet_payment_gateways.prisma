@@ -1,0 +1,14 @@
+model outlet_payment_gateways {
+  slug        String   @id
+  outlet_slug String
+  provider    String
+  mode        String   @default("sandbox")
+  enabled     Boolean  @default(true)
+  merchant_id String
+  secret_key  String
+  config      Json     @default("{}")
+  updated_at  DateTime @default(now()) @db.Timestamptz(6)
+  outlets     outlets  @relation(fields: [outlet_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction, map: "outlet_payment_gateways_outlet_fkey")
+
+  @@unique([outlet_slug, provider], map: "outlet_payment_gateways_outlet_provider_key")
+}

@@ -1,0 +1,10 @@
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model recipes {
+  product_slug String
+  stock_slug   String
+  quantity     Int
+  products     products    @relation(fields: [product_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+  stock_items  stock_items @relation(fields: [stock_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([product_slug, stock_slug])
+}

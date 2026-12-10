@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./design-system/index.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-mono-stack);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-status-success-fg: var(--status-success-fg);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-border: var(--status-success-border);
+  --color-status-warning-fg: var(--status-warning-fg);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-danger-fg: var(--status-danger-fg);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-border: var(--status-danger-border);
+  --color-status-info-fg: var(--status-info-fg);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-border: var(--status-info-border);
+  --color-receipt-paper: var(--receipt-paper);
+  --color-receipt-ink: var(--receipt-ink);
+  --color-receipt-muted: var(--receipt-muted);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-ember: var(--ember);
+  --color-ember-foreground: var(--ember-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply m-0 min-h-svh bg-background font-sans text-foreground antialiased;
+  }
+  #root { @apply min-h-svh; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  select option, select optgroup {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+  }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+[data-slot="sheet-overlay"] {
+  background-color: rgb(12 22 25 / 76%);
+  backdrop-filter: blur(4px);
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute top-3 left-3 z-50 -translate-y-[150%] rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground;
+  }
+  .skip-link:focus { @apply translate-y-0; }
+
+  .display-title { @apply font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl; }
+
+  .login-layout { @apply grid min-h-svh; }
+  .login-stage { @apply relative isolate min-h-48 overflow-hidden bg-sidebar; }
+  .login-photo { @apply absolute inset-0 size-full object-cover object-[58%_48%]; }
+  .login-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(17 29 30 / 55%), rgb(17 29 30 / 10%) 35%, rgb(13 26 27 / 88%) 95%);
+  }
+  .login-sign {
+    @apply relative flex h-full min-h-48 flex-col justify-between gap-10 p-5 text-[#f1fff9] sm:p-8 lg:p-12;
+  }
+  .login-brand { @apply flex w-fit items-center gap-3 font-display text-base font-semibold tracking-tight; }
+  .login-sign h1 { @apply max-w-[15ch] font-display text-3xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-4xl lg:text-[clamp(3.2rem,5vw,5.4rem)]; }
+  .login-sign p { @apply mt-3 hidden max-w-[38ch] text-base leading-6 text-[#d6ede3] sm:block; }
+  .login-panel {
+    @apply flex min-w-0 items-start justify-center bg-background px-5 py-7 sm:px-9 lg:items-center;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+  .login-form { @apply w-full max-w-[454px] rounded-2xl border bg-card px-5 py-6 sm:p-8; }
+  .login-summary:focus { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+  .gate { @apply grid min-h-svh content-center justify-items-center gap-4 px-5 sm:px-10; }
+
+  .workspace-header {
+    @apply sticky top-0 z-20 flex min-h-16 items-center gap-2 border-b bg-card px-3 py-2 sm:gap-3 sm:px-6;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+  .account-bar { @apply flex min-w-0 flex-1 items-center gap-2 sm:gap-4; }
+  .workspace-content { @apply mx-auto w-full min-w-0 max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8; }
+  .page-flow { @apply grid min-w-0 auto-cols-fr gap-4 sm:gap-5; }
+  .page-hero { @apply flex flex-wrap items-end justify-between gap-4 border-b pb-4; }
+  .page-kicker { @apply mb-1 text-xs font-medium text-muted-foreground; }
+  .date-tag { @apply inline-flex min-h-10 items-center gap-2 rounded-lg border bg-card px-3.5 text-xs font-medium tabular-nums; }
+
+  .surface-panel { @apply min-w-0 overflow-hidden rounded-xl border bg-card; }
+  .directory-header { @apply flex flex-col gap-4 border-b px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6; }
+  .directory-search { @apply flex w-full items-center gap-2 sm:max-w-sm; }
+  .directory-search input::-webkit-search-cancel-button { appearance: none; }
+
+  .outlet-card { @apply grid min-h-11 gap-1 rounded-lg border bg-secondary/40 px-4 py-3 transition-colors hover:border-primary/50 hover:bg-secondary/70; }
+  .settings-grid { @apply grid sm:grid-cols-2; }
+  .settings-grid > div { @apply border-b px-4 py-4 sm:px-6; }
+  .settings-grid dt { @apply font-mono text-xs uppercase tracking-wider text-muted-foreground; }
+  .settings-grid dd { @apply mt-1 text-base font-medium; }
+
+  .overview-grid { @apply grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(12rem,0.7fr)]; }
+  .overview-primary {
+    @apply flex min-h-52 flex-col items-start justify-between gap-6 rounded-xl border border-primary/40 bg-primary p-6 text-primary-foreground shadow-md md:p-7 md:col-span-1;
+  }
+  .overview-primary h2 { @apply max-w-[18ch] font-display text-2xl leading-tight font-bold sm:text-3xl; }
+  .overview-primary .inline-flex { @apply border border-border/40 bg-sidebar text-sidebar-foreground hover:bg-sidebar/85; }
+  .metric-card { @apply flex min-h-32 flex-col justify-between rounded-xl border bg-card p-5 shadow-md; }
+  .metric-card p { @apply text-xs font-semibold text-muted-foreground; }
+  .metric-card strong { @apply font-mono text-3xl font-bold tracking-tight tabular-nums; }
+  .metric-card span { @apply text-xs text-muted-foreground; }
+  .empty-state { @apply flex min-h-52 flex-col items-center justify-center gap-2 px-5 text-center text-muted-foreground; }
+  .empty-state svg { @apply mb-1 size-6; }
+  .empty-state h3 { @apply font-display text-base font-semibold text-foreground; }
+  .empty-state p { @apply text-sm; }
+}
+
+@media (min-width: 960px) {
+  .login-layout { grid-template-columns: minmax(0, 1.13fr) minmax(26rem, 0.87fr); }
+  .login-stage { min-height: 100svh; position: sticky; top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body:has([data-counter-receipt]) #root,
+  body:has([data-counter-receipt]) [data-slot="dialog-overlay"],
+  [data-counter-receipt] button {
+    display: none !important;
+  }
+  [data-counter-receipt] {
+    position: static !important;
+    translate: none !important;
+    transform: none !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  [data-counter-receipt] li { break-inside: avoid; }
+}

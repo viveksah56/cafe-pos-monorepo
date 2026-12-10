@@ -1,0 +1,13 @@
+model user_mfa_methods {
+  slug                String    @id
+  user_slug           String
+  method_type         String
+  encrypted_secret    String
+  enabled_at          DateTime? @db.Timestamptz(6)
+  last_used_time_step Int?
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  users               users     @relation(fields: [user_slug], references: [slug], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([user_slug, method_type], map: "user_mfa_methods_user_method_key")
+  @@index([user_slug])
+}

@@ -1,0 +1,65 @@
+name: Signed iOS release artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        description: Release environment
+        options: [staging, production]
+        required: true
+      build_number:
+        type: string
+        description: Approved increasing iOS build number
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: ${{ startsWith(github.ref, 'refs/tags/mobile-v') }}
+    environment: mobile-ios-${{ inputs.target }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    env:
+      APP_ENV: ${{ inputs.target }}
+      MOBILE_BUILD_NUMBER: ${{ inputs.build_number }}
+      CAFE_POS_API_ORIGIN: ${{ vars.CAFE_POS_API_ORIGIN }}
+      CAFE_POS_PUBLIC_ORIGIN: ${{ vars.CAFE_POS_PUBLIC_ORIGIN }}
+      IOS_TEAM_ID: ${{ vars.IOS_TEAM_ID }}
+      IOS_CERT_SHA256: ${{ vars.IOS_CERT_SHA256 }}
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Flutter and verify Xcode
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = ab2912035e160d9cad6306df307576da6128ebdb
+          printf '%s\n' "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+      - name: Compile unsigned iOS release
+        run: |
+          args=(--release --no-codesign --no-pub "--build-number=$MOBILE_BUILD_NUMBER" "--dart-define=APP_ENV=$APP_ENV" "--dart-define=CAFE_POS_API_ORIGIN=$CAFE_POS_API_ORIGIN")
+          if [[ "$APP_ENV" == staging ]]; then args+=(--flavor staging); fi
+          if [[ -n "$CAFE_POS_PUBLIC_ORIGIN" ]]; then args+=("--dart-define=CAFE_POS_PUBLIC_ORIGIN=$CAFE_POS_PUBLIC_ORIGIN"); fi
+          flutter build ios "${args[@]}"
+      - name: Build signed archive and exported IPA
+        env:
+          IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
+          IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
+          IOS_PROVISION_BASE64: ${{ secrets.IOS_PROVISION_BASE64 }}
+        run: bash tool/ios_release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cafe-pos-ios-${{ inputs.target }}-${{ inputs.build_number }}
+          path: ${{ runner.temp }}/mobile-ios-artifacts
+          if-no-files-found: error
+          retention-days: 14

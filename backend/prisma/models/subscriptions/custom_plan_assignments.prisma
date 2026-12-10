@@ -1,0 +1,17 @@
+model custom_plan_assignments {
+  slug          String             @id
+  plan_slug     String
+  business_slug String
+  assigned_by   String
+  status        String             @default("offered")
+  expires_at    DateTime?          @db.Timestamptz(6)
+  accepted_at   DateTime?          @db.Timestamptz(6)
+  notes         String?
+  created_at    DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime           @updatedAt @db.Timestamptz(6)
+  plan          subscription_plans @relation(fields: [plan_slug], references: [slug], onDelete: Restrict)
+  business      businesses         @relation(fields: [business_slug], references: [slug], onDelete: Restrict)
+
+  @@unique([plan_slug, business_slug])
+  @@index([business_slug, status])
+}

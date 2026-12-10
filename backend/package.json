@@ -1,0 +1,75 @@
+{
+  "name": "@cafepos/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "dev": "node --import=tsx --watch src/server.ts",
+    "build": "npm run db:generate && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+    "start": "node dist/src/server.js",
+    "check": "npm run db:generate && tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:seed": "prisma db seed",
+    "subscriptions:tick": "node dist/src/modules/subscriptions/jobs/run-subscription-lifecycle.js",
+    "payments:migrate-credentials": "node --import=tsx src/modules/payments/credentials/migrate-legacy.ts",
+    "test:auth": "node --import=tsx --test test/integration/auth.integration.test.ts",
+    "test:counter": "node --import=tsx --test test/integration/counter.integration.test.ts",
+    "test:tenant": "node --import=tsx --test test/integration/tenant.integration.test.ts",
+    "test:unit": "node --import=tsx --test test/unit/*.test.ts",
+    "test:audit": "node --import=tsx --test test/integration/audit.integration.test.ts",
+    "test:entitlements": "node --import=tsx --test test/integration/entitlements.integration.test.ts",
+    "test:subscription": "node --import=tsx --test test/integration/subscription.integration.test.ts",
+    "test:security": "node --import=tsx --test test/integration/security.integration.test.ts",
+    "test:mfa-recovery": "node --import=tsx --test test/integration/mfa-recovery.integration.test.ts",
+    "test:ux001": "node --import=tsx --test test/integration/ux001.integration.test.ts",
+    "test:contract": "node --import=tsx --test test/contract/*.test.ts",
+    "test:web": "node scripts/run-browser.mjs",
+    "test:load": "node scripts/run-load.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.3.0",
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cookie-parser": "1.4.7",
+    "dotenv": "17.4.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
+    "nodemailer": "10.6.6",
+    "pdfkit": "^0.21.0",
+    "pg": "8.23.1",
+    "qrcode": "^1.5.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "@types/nodemailer": "8.0.2",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "prisma": "7.10.1",
+    "tsc-alias": "1.9.7",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@prisma/config@7.10.1": {
+      "effect": "3.22.1"
+    },
+    "@prisma/dev@0.24.17": {
+      "foreground-child@3.3.1": {
+        "cross-spawn": "7.1.2"
+      }
+    }
+  }
+}
