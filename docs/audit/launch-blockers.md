@@ -3,7 +3,7 @@
 | Launch scope | Required gates |
 | --- | --- |
 | Internal fixture-based cash pilot | Controlled users and sample data, NPR, approved demonstration settings, mock gateways and no live fiscal promises. |
-| Paying restaurant operation | FIN-002, SEC-002 and OPS-001. FIN-001 and SEC-001 are verified. Complete hosted WEB-001 verification. Native delivery is conditional on MOB-001/MOB-002. |
+| Paying restaurant operation | FIN-002, SEC-002 and OPS-001, including the staging smoke run. FIN-001, SEC-001 and WEB-001 repository QA are verified. Native delivery is conditional on MOB-001/MOB-002. |
 | Digital or fiscal features in production offer | PAY-001 and PAY-002 for digital. FIS-001 for fiscal. Additional providers are optional and require authorized contracts. |
 | Commercial self-service SaaS | Paying-restaurant gates plus SAAS-001 and SAAS-002. |
 | Wider deployment | Scope above plus representative capacity evidence, staged rollback and backup restore, observability and support ownership. |
@@ -20,7 +20,7 @@ SAAS-001 has a locally verified subscription lifecycle and separate billing ledg
 
 SAAS-002 has locally verified entitlement and quota controls. Approve legacy onboarding, grace, downgrade remediation and staged policy before switching on managed mode. The approved platform checkout path from SAAS-001 remains a commercial launch dependency. [SAAS-002 verification](implementation/saas-002.md)
 
-WEB-001 adds browser and live API contract verification for core workflows. The local contract suite passes after updating four subscription response schemas. A passing hosted run remains outstanding. [WEB-001 verification](implementation/web-001.md)
+WEB-001 browser and live API contract checks passed on GitHub Actions. The smoke run against the deployed staging URL remains open. [WEB-001 verification](implementation/web-001.md)
 
 PAY-002 has local gateway, browser and mobile fixture evidence. The production allowlist defaults to empty. Khalti and eSewa still require individual merchant sandbox, native return and settlement evidence. [PAY-002 verification](implementation/pay-002.md)
 
